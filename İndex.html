@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Ortak Akvaryum</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Ortak Akvaryum, kendi balığını çizip boyadığın ve üç boyutlu bir akvaryumda yüzdürdüğün bir uygulama. Balık bir hortumdan suya akar; döndürülebilir, yakınlaştırılabilir, dokununca adı ve sahibi görünür.">
+<style>
+body{margin:0;position:fixed;inset:0;background:#031420;color:#eef8ff;font:15px -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:#12394fdd;border:2px solid transparent;border-radius:14px;padding:10px 12px}
+.on{border-color:#ffd166}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+header{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 1px 4px #000}
+footer{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px}
+#new{flex:1;background:#ffd166;color:#10232f;font-weight:700}
+#card{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 72px);background:#0b2739ee;border-radius:18px;padding:14px}
+#card p{margin:4px 0}
+#studio{position:fixed;inset:0;background:#0a1f2e;overflow:auto;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 12px);z-index:2}
+#pad{width:100%;aspect-ratio:8/5;background:#fff;border-radius:16px;touch-action:none;display:block}
+.row{display:flex;gap:6px;margin-top:8px;overflow-x:auto;align-items:center}
+.row button{white-space:nowrap;flex:none}
+.sw{width:32px;height:32px;border-radius:50%;padding:0}
+input[type=text]{width:100%;box-sizing:border-box;background:#12394f;border:0;border-radius:10px;padding:10px;font-size:16px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header><b>🐠 Ortak Akvaryum</b><span id="count"></span></header>
+<div id="card" hidden></div>
+<footer><button id="new">🎨 Balık çiz</button><button id="feed">🍤 Yem</button><button id="night">🌙</button><button id="home">⤢</button></footer>
+<section id="studio" hidden>
+<canvas id="pad" width="512" height="320"></canvas>
+<div class="row" id="tpl"></div><div class="row" id="br"></div><div class="row" id="colors"></div>
+<div class="row"><span>İnce</span><input id="size" type="range" min="3" max="60" value="16" style="flex:1"><span>Kalın</span><button id="undo">↶</button></div>
+<input id="fname" type="text" maxlength="20" placeholder="Balığın adı">
+<input id="owner" type="text" maxlength="20" placeholder="Senin adın">
+<input id="note" type="text" maxlength="60" placeholder="Balığın üstünde görünecek yazı (istersen)">
+<div class="row"><button id="back">Vazgeç</button><button id="send" style="flex:1;background:#ffd166;color:#10232f;font-weight:700">🚰 Akvaryuma gönder</button></div>
+<p id="smsg" role="status"></p>
+</section>
+<script>
+// Ortak akvaryum için Firebase Realtime Database adresi (boşsa deneme modu: sadece bu cihaz)
+const DB_URL='https://akvaryum-745e6-default-rtdb.europe-west1.firebasedatabase.app';
+const $=i=>document.getElementById(i),TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
+// ---------- çizim atölyesi
+const pad=$('pad'),pg=pad.getContext('2d'),art=document.createElement('canvas'),ag=art.getContext('2d');art.width=512;art.height=320;
+const TPL={
+'Klasik':c=>{c.moveTo(455,160);c.bezierCurveTo(400,60,230,55,140,135);c.lineTo(45,75);c.quadraticCurveTo(80,160,45,245);c.lineTo(140,185);c.bezierCurveTo(230,265,400,260,455,160)},
+'Tombul':c=>{c.moveTo(440,165);c.bezierCurveTo(440,10,150,20,135,140);c.lineTo(55,95);c.lineTo(55,230);c.lineTo(135,185);c.bezierCurveTo(170,305,440,300,440,165)},
+'Uzun':c=>{c.moveTo(490,165);c.bezierCurveTo(420,100,200,110,95,148);c.lineTo(20,100);c.lineTo(48,160);c.lineTo(20,220);c.lineTo(95,172);c.bezierCurveTo(200,215,420,225,490,165)},
+'Melek':c=>{c.moveTo(440,160);c.quadraticCurveTo(360,110,300,100);c.lineTo(190,12);c.lineTo(200,105);c.lineTo(125,145);c.lineTo(50,100);c.lineTo(50,220);c.lineTo(125,175);c.lineTo(200,215);c.lineTo(190,308);c.lineTo(300,220);c.quadraticCurveTo(360,210,440,160)},
+'Boş':null};
+let strokes=[],cur=null,tpl='Klasik',brush='Boya',color='#ff7a1a';
+const BR=['Boya','Neon','Sprey','Pul','Yıldız','Nokta','Çizgi','Dolgu','Silgi'];
+function outline(c){c.beginPath();TPL[tpl](c);c.closePath()}
+function stroke(c,s){const{b,col,w,p}=s;c.save();c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';let k=s.r;const R=()=>(k=(k*16807)%2147483647)/2147483647;
+ const line=()=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineTo(p.at(-1)[0]+.1,p.at(-1)[1]);c.stroke()};
+ const stamp=(gap,fn)=>{let last=null;for(const q of p)if(!last||Math.hypot(q[0]-last[0],q[1]-last[1])>=gap){fn(...q);last=q}};
+ const dot=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+ if(b==='Silgi'){c.globalCompositeOperation='destination-out';line()}
+ else if(b==='Boya')line();
+ else if(b==='Çizgi'){c.strokeStyle='#14212b';c.lineWidth=Math.max(2,w*.3);line()}
+ else if(b==='Neon'){c.shadowColor=col;c.shadowBlur=w;line();c.shadowBlur=0;c.strokeStyle='#ffffffbb';c.lineWidth=w*.3;line()}
+ else if(b==='Dolgu'){if(TPL[s.tpl]){c.beginPath();TPL[s.tpl](c);c.fill()}else{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.fill()}}
+ else if(b==='Sprey')stamp(5,(x,y)=>{for(let i=0;i<12;i++){const a=R()*TAU,d=R()*w;dot(x+Math.cos(a)*d,y+Math.sin(a)*d,1.4)}})
+ else if(b==='Pul')stamp(w*.7,(x,y)=>{c.lineWidth=Math.max(2,w*.14);for(const o of[-.5,.5]){c.beginPath();c.arc(x,y+o*w,w*.6,-1.2,1.2);c.stroke()}})
+ else if(b==='Yıldız')stamp(w*1.4,(x,y)=>{c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-1.57,d=i%2?w*.35:w*.8;c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.fill()})
+ else stamp(w*1.3,(x,y)=>dot(x,y,w*.45));
+ c.restore()}
+function redraw(){ag.clearRect(0,0,512,320);for(const s of strokes)stroke(ag,s);if(cur)stroke(ag,cur);
+ pg.clearRect(0,0,512,320);pg.drawImage(art,0,0);
+ pg.save();pg.strokeStyle='#8aa';pg.lineWidth=2;if(TPL[tpl]){pg.setLineDash([7,6]);outline(pg);pg.stroke();pg.setLineDash([]);pg.beginPath();pg.arc(tpl==='Uzun'?430:385,138,14,0,TAU);pg.stroke()}pg.fillStyle='#678';pg.font='14px system-ui';pg.fillText('Yüzü sağa baksın →',370,310);pg.restore()}
+const pp=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width*512,(e.clientY-r.top)/r.height*320]};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur={b:brush,col:color,w:+$('size').value,r:1+Math.floor(Math.random()*1e6),tpl,p:[pp(e)]};redraw()};
+pad.onpointermove=e=>{if(!cur)return;cur.p.push(pp(e));redraw()};
+pad.onpointerup=pad.onpointercancel=()=>{if(cur){strokes.push(cur);cur=null;redraw()}};
+function chips(box,list,get,set){for(const n of list){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(n);for(const q of box.children)q.classList.toggle('on',q.textContent===get())};b.classList.toggle('on',n===get());box.append(b)}}
+chips($('tpl'),Object.keys(TPL),()=>tpl,n=>{tpl=n;redraw()});chips($('br'),BR,()=>brush,n=>brush=n);
+const pick=document.createElement('input');pick.type='color';pick.value=color;pick.setAttribute('aria-label','Her rengi seç');pick.oninput=()=>color=pick.value;$('colors').append(pick);
+for(const h of'ff7a1a ff3b4e ff77c8 b45cff 5468ff 1fa8ff 17d1c4 3ddc5a c8f03c ffe234 ffb000 8a5a32 ffffff b8c4cc 56646e 101418'.split(' ')){const b=document.createElement('button');b.className='sw';b.style.background='#'+h;b.setAttribute('aria-label','Renk '+h);b.onclick=()=>{color='#'+h;pick.value=color};$('colors').append(b)}
+$('undo').onclick=()=>{strokes.pop();redraw()};
+// ---------- 3B akvaryum
+const cv=$('gl'),gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:false});
+const VS=`precision highp float;attribute vec3 p;attribute vec2 uv;uniform mat4 vp,m;uniform float t,wag,mode;varying vec2 v;varying vec3 w;varying float side;
+void main(){vec3 q=p;side=p.z;
+if(mode<.5){float tail=1.-uv.x;q.z+=sin(t*7.+tail*4.2+wag)*tail*tail*.34;}
+if(mode>1.5&&mode<2.5){q.x+=sin(t*1.3+wag+p.y*2.)*p.y*.12;}
+vec4 W=m*vec4(q,1.);w=W.xyz;v=uv;gl_Position=vp*W;}`;
+const FS=`precision highp float;varying vec2 v;varying vec3 w;varying float side;uniform sampler2D s;uniform float t,mode,night;uniform vec4 col;
+float caust(vec2 p){float a=sin(p.x*3.1+t*1.2)+sin(p.y*3.7-t*.9)+sin((p.x+p.y)*2.3+t*.7);return pow(max(0.,1.-abs(a)*.55),4.);}
+void main(){vec4 c=col;
+if(mode<.5){c=texture2D(s,v);if(c.a<.35)discard;float light=.72+.34*smoothstep(-.6,.6,w.y/3.)+caust(w.xz*1.4)*.35;c.rgb*=light*(.86+abs(side)*1.1);c.rgb+=c.rgb*night*.55;c.a=1.;}
+else if(mode<1.5){float n=fract(sin(dot(floor(w.xz*38.),vec2(12.9,78.2)))*43758.5);c.rgb=vec3(.72,.6,.4)*(.85+n*.25)+caust(w.xz*1.6)*.3;c.rgb*=1.-night*.65;c.a=1.;}
+else if(mode<2.5){c.rgb*=(.55+v.y*.65)*(1.-night*.4);}
+else if(mode<3.5){float d=length(v-.5)*2.;if(d>1.)discard;c.a*=smoothstep(.55,1.,d)*.9+.1+smoothstep(.35,0.,length(v-vec2(.35,.68)))*.8;}
+else if(mode<4.5){c.a*=(1.-abs(v.x-.5)*2.)*v.y*(.6+.4*sin(t*.8+w.x*2.))*(1.-night*.8);}
+else if(mode<5.5){c=texture2D(s,v);if(c.a<.05)discard;}
+else{c.rgb*=(.6+.5*v.y)*(1.-night*.5);}
+if(mode<2.5||mode>5.5){float fog=clamp((length(w.xz)-2.)*.09,0.,.35);c.rgb=mix(c.rgb,vec3(.02,.2,.3)*(1.-night*.7),fog);}
+gl_FragColor=c;}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+const prog=gl.createProgram();gl.attachShader(prog,sh(35633,VS));gl.attachShader(prog,sh(35632,FS));gl.linkProgram(prog);gl.useProgram(prog);
+const U=Object.fromEntries(['vp','m','t','wag','mode','night','col','s'].map(n=>[n,gl.getUniformLocation(prog,n)])),Ap=gl.getAttribLocation(prog,'p'),Au=gl.getAttribLocation(prog,'uv');
+gl.enableVertexAttribArray(Ap);gl.enableVertexAttribArray(Au);
+function mesh(nu,nv,fn){const d=[],at=(i,j)=>fn(i/nu,j/nv);for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)for(const[a,b]of[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])d.push(...at(i+a,j+b));const buf=gl.createBuffer();gl.bindBuffer(34962,buf);gl.bufferData(34962,new Float32Array(d),35044);return{buf,n:d.length/5}}
+const fishSide=z=>mesh(40,24,(u,v)=>{const x=(u-.5)*1.6,y=(v-.5),body=Math.max(0,1-((u-.62)/.38)**2)*Math.max(0,1-((v-.5)/.42)**2);return[x,y,z*(.008+.17*Math.sqrt(body)),u,v]});
+const FISH=[fishSide(1),fishSide(-1)],QUAD=mesh(1,1,(u,v)=>[u-.5,v-.5,0,u,v]),FLOOR=mesh(30,20,(u,v)=>{const x=(u-.5)*8,z=(v-.5)*5;return[x,-2+Math.sin(x*1.7)*.07+Math.cos(z*2.3)*.09,z,u,v]});
+const LEAF=mesh(2,10,(u,v)=>[(u-.5)*.2*(1-v*.8)+Math.sin(v*5)*.04,v*1.5,0,u,v]),BOX=mesh(1,1,(u,v)=>[u-.5,v,0,u,v]);
+const ROCK=mesh(12,8,(u,v)=>{const a=u*TAU,b=(v-.5)*Math.PI,r=1+Math.sin(a*3+b*5)*.14;return[Math.cos(b)*Math.cos(a)*r,Math.sin(b)*r*.6,Math.cos(b)*Math.sin(a)*r,u,v]});
+function M(x,y,z,yaw=0,sx=1,sy=sx,sz=sx,pitch=0){const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);return[c*cp*sx,sp*sx,-s*cp*sx,0,-c*sp*sy,cp*sy,s*sp*sy,0,s*sz,0,c*sz,0,x,y,z,1]}
+function draw(me,mode,model,col=[1,1,1,1],wag=0){gl.bindBuffer(34962,me.buf);gl.vertexAttribPointer(Ap,3,5126,false,20,0);gl.vertexAttribPointer(Au,2,5126,false,20,12);gl.uniform1f(U.mode,mode);gl.uniform1f(U.wag,wag);gl.uniformMatrix4fv(U.m,false,model);gl.uniform4fv(U.col,col);gl.drawArrays(4,0,me.n)}
+function texture(src){const t=gl.createTexture();gl.bindTexture(3553,t);gl.pixelStorei(37440,true);gl.texImage2D(3553,0,6408,6408,5121,src);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);gl.texParameteri(3553,10241,9729);return t}
+function label(text){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font='bold 46px system-ui';x.textAlign='center';x.lineWidth=8;x.strokeStyle='#04202e';x.strokeText(text,256,62);x.fillStyle='#fff';x.fillText(text,256,62);return texture(c)}
+// balıklar
+const fish=new Map();let selected=null,follow=false;
+function addFish(id,d,enter){if(fish.has(id)||!d||typeof d.img!=='string'||!d.img.startsWith('data:image/png;base64,'))return;
+ const f={id,d,x:rnd(-2.5,2.5),y:rnd(-1.1,1.2),z:rnd(-1.4,1.4),yaw:rnd(0,TAU),spd:rnd(.35,.65),size:rnd(1.05,1.35),wag:rnd(0,9),tx:0,ty:0,tz:0,wait:0,pitch:0,tex:null,lab:null,enter:enter?0:null};target(f);fish.set(id,f);
+ const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=512;c.height=320;c.getContext('2d').drawImage(im,0,0,512,320);f.tex=texture(c);if(d.note)f.lab=label(String(d.note).slice(0,60))};im.src=d.img;$('count').textContent=fish.size+' balık'}
+function target(f){f.tx=rnd(-2.6,2.6);f.ty=rnd(-1.25,1.3);f.tz=rnd(-1.6,1.6);f.wait=rnd(3,9)}
+let food=[],bubbles=Array.from({length:45},()=>({x:rnd(2.4,2.8),y:rnd(-1.9,2),z:rnd(-1.3,-1),r:rnd(.02,.07),v:rnd(.4,.9)}));
+// hortum: yukarıdan suya giren eğri
+const HOSE=[[-5.2,3.6,.3],[-2.4,4.2,.3],[-2.2,2.6,.3],[-1.2,.9,.3]];
+const bez=u=>[0,1,2].map(k=>(1-u)**3*HOSE[0][k]+3*(1-u)**2*u*HOSE[1][k]+3*(1-u)*u*u*HOSE[2][k]+u**3*HOSE[3][k]);
+let hoseT=0;
+function update(dt,t){for(const f of fish.values()){
+  if(f.enter!==null){f.enter+=dt/4.5;const u=Math.min(1,f.enter),q=bez(u),n=bez(Math.min(1,u+.02));[f.x,f.y,f.z]=q;f.yaw=Math.atan2(-(n[2]-q[2]),n[0]-q[0]+1e-4);f.pitch=Math.atan2(n[1]-q[1],Math.hypot(n[0]-q[0],n[2]-q[2])+1e-4);hoseT=1.5;
+   if(u>=1){f.enter=null;target(f);for(let i=0;i<40;i++)bubbles.push({x:f.x+rnd(-.5,.5),y:f.y+rnd(-.4,.4),z:f.z+rnd(-.4,.4),r:rnd(.02,.08),v:rnd(.5,1.4),once:1})}continue}
+  let spd=f.spd;const eat=food.reduce((a,q)=>{const d=Math.hypot(q.x-f.x,q.y-f.y,q.z-f.z);return d<a[0]?[d,q]:a},[9,null]);
+  if(eat[1]){f.tx=eat[1].x;f.ty=eat[1].y;f.tz=eat[1].z;spd*=2.4;if(eat[0]<.35){food.splice(food.indexOf(eat[1]),1);f.size=Math.min(1.55,f.size+.008);target(f)}}
+  f.wait-=dt;const dx=f.tx-f.x,dy=f.ty-f.y,dz=f.tz-f.z,dist=Math.hypot(dx,dy,dz);if(dist<.4||f.wait<0)target(f);
+  let turn=Math.atan2(-dz,dx)-f.yaw;turn=Math.atan2(Math.sin(turn),Math.cos(turn));f.yaw+=Math.max(-1.8*dt,Math.min(1.8*dt,turn));
+  f.pitch+=(Math.max(-.45,Math.min(.45,Math.atan2(dy,Math.hypot(dx,dz))))-f.pitch)*dt*2;
+  const s=spd*dt*(Math.abs(turn)>1.5?.5:1);f.x+=Math.cos(f.yaw)*Math.cos(f.pitch)*s;f.z-=Math.sin(f.yaw)*Math.cos(f.pitch)*s;f.y+=Math.sin(f.pitch)*s;
+  f.x=Math.max(-2.9,Math.min(2.9,f.x));f.y=Math.max(-1.45,Math.min(1.6,f.y));f.z=Math.max(-1.9,Math.min(1.9,f.z))}
+ for(const q of food){q.y=Math.max(-1.8,q.y-dt*.3);q.life-=dt}food=food.filter(q=>q.life>0);
+ for(const b of bubbles){b.y+=b.v*dt;b.x+=Math.sin(t*3+b.z*9+b.y*5)*dt*.08;if(b.y>2){if(b.once)b.dead=1;else b.y=-1.9}}bubbles=bubbles.filter(b=>!b.dead);hoseT=Math.max(0,hoseT-dt)}
+// kamera
+let cam={yaw:0,pitch:.12,dist:10,tx:0,ty:0,tz:0},VPM=null,night=0,nightGoal=0,last=performance.now();
+function perspective(a){const f=1/Math.tan(.42),n=.1,fa=60;return[f/a,0,0,0,0,f,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]}
+function lookAt(e,c){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];const l=Math.hypot(...z);z=z.map(v=>v/l);let x=[z[2],0,-z[0]];const k=Math.hypot(...x)||1;x=x.map(v=>v/k);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];const d=v=>-(v[0]*e[0]+v[1]*e[1]+v[2]*e[2]);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,d(x),d(y),d(z),1]}
+const mul=(a,b)=>{const o=Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
+const PLANTS=Array.from({length:70},(_,i)=>{const g=Math.floor(i/10),cx=[-3.3,-2.7,3.2,-.8,1.6,3.4,-3.4][g],cz=[-1.6,.9,-.4,-1.8,-1.7,1.5,-.6][g];return{x:cx+rnd(-.35,.35),z:cz+rnd(-.25,.25),h:rnd(.5,1.4),yaw:rnd(0,3),p:rnd(0,6),c:[[.1,.6,.3,1],[.3,.7,.2,1],[.05,.5,.45,1],[.75,.25,.4,1]][g%4]}});
+function render(now){requestAnimationFrame(render);const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;if(!$('studio').hidden)return;update(dt,t);night+=(nightGoal-night)*dt*2;
+ const r=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ let goal=[0,0,0],dist=cam.dist;const incoming=[...fish.values()].find(f=>f.enter!==null);
+ if(incoming){goal=[incoming.x*.5,incoming.y*.5,0];dist=11.5}else if(follow&&fish.has(selected)){const f=fish.get(selected);goal=[f.x,f.y,f.z];dist=Math.min(cam.dist,3.2)}
+ const k=Math.min(1,dt*3);cam.tx+=(goal[0]-cam.tx)*k;cam.ty+=(goal[1]-cam.ty)*k;cam.tz+=(goal[2]-cam.tz)*k;cam.d=(cam.d||dist)+(dist-(cam.d||dist))*k;
+ const a=W/H,fitD=cam.d*Math.max(1,.72/a),eye=[cam.tx+Math.sin(cam.yaw)*Math.cos(cam.pitch)*fitD,cam.ty+Math.sin(cam.pitch)*fitD,cam.tz+Math.cos(cam.yaw)*Math.cos(cam.pitch)*fitD];
+ VPM=mul(perspective(a),lookAt(eye,[cam.tx,cam.ty,cam.tz]));
+ gl.viewport(0,0,W,H);gl.clearColor(.02*(1-night*.7),.19*(1-night*.8),.3*(1-night*.7),1);gl.clear(16640);gl.enable(2929);gl.disable(3042);gl.depthMask(true);
+ gl.uniformMatrix4fv(U.vp,false,VPM);gl.uniform1f(U.t,t);gl.uniform1f(U.night,night);gl.uniform1i(U.s,0);
+ draw(FLOOR,1,M(0,0,0));
+ for(const[x,z,s]of[[-2.2,-1,.5],[2.3,.7,.35],[.9,-1.5,.65],[-.9,1.6,.25]])draw(ROCK,6,M(x,-1.9,z,x,s),[.33,.36,.4,1]);
+ for(const p of PLANTS)draw(LEAF,2,M(p.x,-1.95,p.z,p.yaw,1,p.h,1),p.c,p.p);
+ for(const[x,z]of[[-4,-2.5],[4,-2.5],[-4,2.5],[4,2.5]])draw(BOX,6,M(x,-2.05,z,cam.yaw,.05,4.2,1),[.6,.85,.95,1]);
+ for(const[y]of[[-2.1],[2.1]]){for(const z of[-2.5,2.5])draw(QUAD,6,M(0,y,z,0,8,.05,1),[.6,.85,.95,1]);for(const x of[-4,4])draw(QUAD,6,M(x,y,0,Math.PI/2,5,.05,1),[.6,.85,.95,1])}
+ for(const q of food)draw(ROCK,6,M(q.x,q.y,q.z,0,.045),[1,.55,.2,1]);
+ for(const f of fish.values()){if(!f.tex)continue;gl.bindTexture(3553,f.tex);const s=f.size*(f.enter!==null?.38+.62*Math.max(0,(f.enter-.8)*5):1),m=M(f.x,f.y,f.z,f.yaw,s,s,s,f.pitch);for(const side of FISH)draw(side,0,m,[1,1,1,1],f.wag)}
+ gl.enable(3042);gl.blendFunc(770,771);gl.depthMask(false);
+ for(let i=0;i<6;i++)draw(QUAD,4,M(-3+i*1.2+Math.sin(t*.2+i)*.4,.4,-1.6+(i%3),cam.yaw,.9,4,1,.18),[.7,.95,1,.13]);
+ for(const b of bubbles)draw(QUAD,3,M(b.x,b.y,b.z,cam.yaw,b.r*2),[.85,.97,1,.75]);
+ if(hoseT>0){for(let i=0;i<=46;i++){const q=bez(i/46);draw(QUAD,3,M(q[0],q[1],q[2],cam.yaw,.5),[.6,.9,1,.42*Math.min(1,hoseT)])}}
+ const tag=(tex,f,off,w)=>{gl.bindTexture(3553,tex);draw(QUAD,5,M(f.x,f.y+off,f.z,cam.yaw,w,w*96/512,1))};
+ for(const f of fish.values()){if(f.enter!==null)continue;if(f.lab)tag(f.lab,f,.55*f.size,1.5)}
+ draw(QUAD,6,M(0,2,0,0,0),[0,0,0,0]);
+ gl.bindTexture(3553,null)}
+// dokunma: döndür, yakınlaştır, balık seç
+const P=new Map();let moved=0,pd=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;pd=0};
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];P.set(e.pointerId,n);moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);
+ if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)cam.dist=Math.max(2.5,Math.min(16,cam.dist*pd/d));pd=d;moved=99}
+ else{cam.yaw-=(n[0]-o[0])*.007;cam.pitch=Math.max(-.25,Math.min(1,cam.pitch+(n[1]-o[1])*.005))}};
+cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&moved<8&&!P.size)tap(e.clientX,e.clientY)};
+function screen(f){const v=[f.x,f.y,f.z,1],c=[0,1,2,3].map(r=>VPM[r]*v[0]+VPM[4+r]*v[1]+VPM[8+r]*v[2]+VPM[12+r]);return c[3]<=0?null:[(c[0]/c[3]+1)/2*cv.clientWidth,(1-c[1]/c[3])/2*cv.clientHeight]}
+function tap(x,y){let best=null,bd=55;for(const f of fish.values()){const s=screen(f);if(s){const d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;best=f}}}
+ if(!best){$('card').hidden=true;follow=false;return}selected=best.id;follow=false;const d=best.d,box=$('card');box.textContent='';
+ const line=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e};
+ line('b','🐟 '+String(d.name||'İsimsiz').slice(0,20));line('p','Çizen: '+String(d.owner||'?').slice(0,20));line('p','Tarih: '+new Date(+d.t).toLocaleString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}));if(d.note)line('p','“'+String(d.note).slice(0,60)+'”');
+ const b=line('button','🎥 Peşinden yüz');b.onclick=()=>{follow=true;box.hidden=true};
+ if(!DB_URL){const x=line('button','Sil');x.style.marginLeft='8px';x.onclick=()=>{fish.delete(best.id);saveLocal();box.hidden=true;$('count').textContent=fish.size+' balık'}}box.hidden=false}
+$('feed').onclick=()=>{for(let i=0;i<14;i++)food.push({x:rnd(-2,2),y:rnd(1.4,2),z:rnd(-1,1),life:12})};
+$('night').onclick=()=>{nightGoal^=1;$('night').textContent=nightGoal?'☀️':'🌙'};
+$('home').onclick=()=>{follow=false;cam.yaw=0;cam.pitch=.12;cam.dist=10;$('card').hidden=true};
+// ---------- saklama: deneme (cihaz) ya da ortak (Firebase)
+const saveLocal=()=>{try{localStorage.setItem('akvaryum',JSON.stringify([...fish.values()].map(f=>[f.id,f.d])));return true}catch(e){return false}};
+// davet anahtarı yalnızca bağlantıda durur, kodda yazmaz
+const KEY=location.hash.slice(1),INVITED=/^[A-Za-z0-9_-]{16,64}$/.test(KEY);
+const base=DB_URL.replace(/\/$/,'')+'/fish/'+KEY;
+async function sync(){try{const r=await fetch(base+'.json');if(!r.ok)throw 0;const all=await r.json()||{};for(const id in all)addFish(id,all[id],false);for(const id of fish.keys())if(!all[id]&&!id.startsWith('tmp'))fish.delete(id);$('count').textContent=fish.size+' balık'}catch(e){$('count').textContent='Bağlantı yok'}}
+if(DB_URL&&!INVITED){$('new').disabled=$('feed').disabled=true;$('new').textContent='🔒 Davet bağlantısı gerekli';$('count').textContent='Özel akvaryum'}
+else if(DB_URL){sync();try{const es=new EventSource(base+'.json');es.addEventListener('put',e=>{const{path,data}=JSON.parse(e.data);const id=path.slice(1);if(id&&data)addFish(id,data,true);else if(id){fish.delete(id);$('count').textContent=fish.size+' balık'}})}catch(e){setInterval(sync,20000)}}
+else{try{for(const[id,d]of JSON.parse(localStorage.getItem('akvaryum')||'[]'))addFish(id,d,false)}catch(e){}$('count').textContent=fish.size?fish.size+' balık':'Deneme modu'}
+$('new').onclick=()=>{$('studio').hidden=false;$('card').hidden=true;$('smsg').textContent='';try{$('owner').value||=localStorage.getItem('akvaryum-ad')||''}catch(e){}redraw()};
+$('back').onclick=()=>$('studio').hidden=true;
+$('send').onclick=async()=>{const name=$('fname').value.trim(),owner=$('owner').value.trim();
+ const small=document.createElement('canvas');small.width=384;small.height=240;small.getContext('2d').drawImage(art,0,0,384,240);
+ const px=small.getContext('2d').getImageData(0,0,384,240).data;let filled=0;for(let i=3;i<px.length;i+=4)if(px[i]>90)filled++;
+ if(filled<900){$('smsg').textContent='Önce balığı biraz boya. “Dolgu” seçip resme bir kez dokunman yeter.';return}
+ if(!name||!owner){$('smsg').textContent='Balığın adını ve kendi adını yaz.';return}
+ // şablon kullanıldıysa göz ekle
+ const c=small.getContext('2d');if(TPL[tpl]){const ex=(tpl==='Uzun'?430:385)*.75,ey=138*.75;c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,11,0,TAU);c.fill();c.fillStyle='#0b1116';c.beginPath();c.arc(ex+2,ey,6,0,TAU);c.fill()}
+ const d={img:small.toDataURL('image/png'),name,owner,note:$('note').value.trim(),t:Date.now()};
+ $('send').disabled=true;$('smsg').textContent='Gönderiliyor…';
+ try{let id='tmp'+Date.now();if(DB_URL){id='f'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);const r=await fetch(base+'/'+id+'.json',{method:'PUT',body:JSON.stringify(d)});if(!r.ok)throw 0}
+  fish.delete(id);addFish(id,d,true);const f=fish.get(id);if(f.enter===null)f.enter=0;if(!DB_URL&&!saveLocal())$('count').textContent='Hafıza dolu';
+  try{localStorage.setItem('akvaryum-ad',owner)}catch(e){}
+  strokes=[];$('fname').value=$('note').value='';redraw();$('studio').hidden=true;follow=false;cam.yaw=0;cam.pitch=.12;$('smsg').textContent=''}
+ catch(e){$('smsg').textContent='Gönderilemedi. İnternetini kontrol edip tekrar dene.'}
+ $('send').disabled=false};
+addEventListener('hashchange',()=>location.reload());
+redraw();requestAnimationFrame(render);
+</script>
+</body>
+</html>
