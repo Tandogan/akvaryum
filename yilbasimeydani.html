@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Yılbaşı Meydanı</title>
+<meta name="claude:search" content="Karlı bir 3B yılbaşı meydanı. Ağaca fotoğraf kartpostalları asılır, kardan adam süslenir, atkısı boyanır, yılbaşı radyosu dinlenir ve hediye notları bırakılır.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070d22">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--night:#0a1230;--glass:rgba(13,21,52,.84);--line:rgba(255,232,190,.16);--gold:#f3c86b;--red:#c92f45;--cream:#fbf5e8;--muted:#aab6d8;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Nunito',ui-rounded,-apple-system,'Segoe UI',sans-serif;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#070d22;color:var(--cream);font:500 15px/1.4 var(--sans);-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.45;cursor:default}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:10px;padding:calc(var(--sat) + 12px) 14px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+h1{font:600 23px/1.15 var(--serif);letter-spacing:.2px;text-shadow:0 2px 16px rgba(0,0,0,.6);text-align:center}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);flex:none}
+.round.small{width:36px;height:36px}
+#back[hidden]{display:block!important;visibility:hidden}
+.pill{background:var(--glass);border:1px solid var(--line);border-radius:30px;padding:4px 13px;font-size:12.5px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;min-height:28px}
+
+#nav{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 10px);max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:6px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:20px;font-size:10px;letter-spacing:-.1px;white-space:nowrap;font-weight:800;color:var(--muted);transition:background .25s,color .25s}
+#nav button[aria-current=true]{background:linear-gradient(160deg,#d63a50,#96192e);color:#fff}
+
+#panel{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 82px);max-width:520px;margin:auto;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+#panel:empty{opacity:0;transform:translateY(24px);pointer-events:none}
+.row{display:flex;gap:8px;align-items:center}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.scroll::-webkit-scrollbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:16px;font-weight:800;background:rgba(255,255,255,.09);border:1px solid var(--line);white-space:nowrap}
+.btn.primary{background:linear-gradient(160deg,#f8d98c,#e2a93c);color:#2a1a05;border:0}
+.btn.red{background:linear-gradient(160deg,#d63a50,#96192e);border:0}
+.btn.grow{flex:1}
+.btn.slim{padding:0 14px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:700;font-size:13.5px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--night);border-color:var(--cream)}
+.swatch{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.18)}
+.swatch[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+.tabs{margin-bottom:10px}
+.label{font-size:11.5px;font-weight:800;color:var(--muted);margin:8px 2px 4px;text-transform:uppercase;letter-spacing:.8px}
+.note{font-size:13px;color:var(--muted)}
+.thumbs button{flex:none;width:62px;height:52px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08);position:relative}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.thumbs .off::after{content:'+';position:absolute;right:3px;bottom:1px;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#2a1a05;font:800 14px/16px var(--sans)}
+
+#hint{position:fixed;left:0;right:0;top:calc(var(--sat) + 88px);text-align:center;pointer-events:none;transition:opacity .4s;padding:0 20px}
+#hint span{display:inline-block;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700}
+#toast{position:fixed;left:20px;right:20px;top:calc(var(--sat) + 90px);margin:auto;max-width:360px;background:var(--cream);color:var(--night);border-radius:16px;padding:12px 16px;font-weight:800;text-align:center;opacity:0;transform:translateY(-10px);transition:.3s;pointer-events:none;z-index:30}
+#toast.on{opacity:1;transform:none}
+
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.veil{position:absolute;inset:0;background:rgba(3,6,18,.55)}
+.box{position:relative;width:100%;max-width:540px;max-height:calc(100% - var(--sat) - 24px);overflow-y:auto;background:#111b42;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:16px 16px calc(var(--sab) + 18px);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h2{font:600 20px var(--serif)}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;background:#0a1230;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:16px;-webkit-user-select:text;user-select:text}
+.field textarea{resize:none;height:88px}
+.field [aria-invalid=true]{border-color:#ff7b8c}
+.err{color:#ff9aa8;font-size:13px;font-weight:700;margin:-4px 0 10px;min-height:1px}
+.preview{display:block;max-width:100%;max-height:36vh;margin:0 auto 12px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+.letter{background:var(--cream);color:#2b1c12;border-radius:16px;padding:20px;font:600 17px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:8px}
+#scarfCanvas{width:100%;aspect-ratio:4/1;border-radius:14px;touch-action:none;display:block;margin-bottom:8px;border:2px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+
+.radio-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.freq{font:600 30px var(--serif);color:var(--gold);min-width:78px;font-variant-numeric:tabular-nums}
+.now{flex:1;min-width:0}
+.now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station{display:flex;flex-direction:column;align-items:flex-start;min-height:52px;justify-content:center;text-align:left}
+.station small{font-size:11px;opacity:.7}
+.play{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#d63a50,#96192e);display:grid;place-items:center;flex:none}
+
+#greet{position:fixed;left:0;right:0;top:22%;text-align:center;pointer-events:none;z-index:10;animation:pop 1s cubic-bezier(.2,1.4,.3,1)}
+#greet p{font:600 44px var(--serif);text-shadow:0 0 30px rgba(243,200,107,.8)}
+#greet strong{font:600 76px var(--serif);color:var(--gold);text-shadow:0 0 30px rgba(243,200,107,.6)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+#loading{position:fixed;inset:0;z-index:40;background:#070d22;display:grid;place-content:center;justify-items:center;gap:10px;transition:opacity .6s;text-align:center;padding:30px}
+#loading.done{opacity:0;pointer-events:none}
+.flake{font-size:54px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-height:0px) and (max-height:620px){h1{font-size:19px}#hint{top:calc(var(--sat) + 76px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Karlı yılbaşı meydanı. Ağaca ya da kardan adama dokun."></canvas>
+
+<header id="top">
+  <button id="back" class="round" aria-label="Meydana dön" hidden></button>
+  <div class="brand"><h1 id="title">Yılbaşı Meydanı</h1><button id="countdown" class="pill"></button></div>
+  <button id="settings" class="round" aria-label="Ayarlar ve aile albümü"></button>
+</header>
+
+<div id="hint" role="status"></div>
+<section id="panel" aria-live="polite"></section>
+<nav id="nav" aria-label="Bölümler"></nav>
+
+<div id="sheet" hidden><div class="veil"></div><div class="box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="head"><h2 id="sheetTitle"></h2><button id="sheetClose" class="round small" aria-label="Kapat"></button></div>
+  <div id="sheetBody"></div>
+</div></div>
+<div id="toast" role="status"></div>
+<div id="greet" hidden><p>Mutlu Yıllar</p><strong></strong></div>
+<div id="loading"><div class="flake">❄</div><p>Meydan hazırlanıyor…</p></div>
+<input type="file" id="photoInput" accept="image/*" multiple hidden>
+<input type="file" id="musicInput" accept="audio/*" multiple hidden>
+<input type="file" id="albumInput" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* Küçük WebGL motoru: matrisler, geometri üretimi, çizim */
+const M4 = {
+  id: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+      o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    return o;
+  },
+  /* konum, dönüş (x,y,z), ölçek */
+  trs(t = [0,0,0], r = [0,0,0], s = [1,1,1]) {
+    const [cx,sx,cy,sy,cz,sz] = [Math.cos(r[0]),Math.sin(r[0]),Math.cos(r[1]),Math.sin(r[1]),Math.cos(r[2]),Math.sin(r[2])];
+    // R = Ry * Rx * Rz
+    return new Float32Array([
+      (cy*cz+sy*sx*sz)*s[0], (cx*sz)*s[0], (-sy*cz+cy*sx*sz)*s[0], 0,
+      (-cy*sz+sy*sx*cz)*s[1], (cx*cz)*s[1], (sy*sz+cy*sx*cz)*s[1], 0,
+      (sy*cx)*s[2], (-sx)*s[2], (cy*cx)*s[2], 0,
+      t[0], t[1], t[2], 1]);
+  }
+};
+const V = {
+  add: (a,b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
+  sub: (a,b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+  mul: (a,s) => [a[0]*s, a[1]*s, a[2]*s],
+  dot: (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross: (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+  norm: a => { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+};
+const hex = h => [(h>>16&255)/255, (h>>8&255)/255, (h&255)/255];
+/* sabit tohumlu rastgele: sahne her açılışta aynı görünsün */
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+class Geo {
+  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; }
+  vert(p, n, c, uv) { this.p.push(p[0],p[1],p[2]); this.n.push(n[0],n[1],n[2]); this.c.push(c[0],c[1],c[2]); this.u.push(uv ? uv[0] : 0, uv ? uv[1] : 0); }
+  tri(a, b, c, col, n) {
+    n = n || V.norm(V.cross(V.sub(b,a), V.sub(c,a)));
+    this.vert(a,n,col); this.vert(b,n,col); this.vert(c,n,col);
+  }
+  /* fn(u,v) -> nokta; col sabit ya da (u,v,p) fonksiyonu */
+  surf(nu, nv, fn, col, uvFn) {
+    const pts = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const u = i/nu, v = j/nv, e = 0.002;
+      const p = fn(u, v);
+      const vv = Math.min(1-e*2, Math.max(e*2, v));
+      const du = V.sub(fn(u+e, vv), fn(u-e, vv)), dv = V.sub(fn(u, vv+e), fn(u, vv-e));
+      pts.push([p, V.norm(V.cross(du, dv)), typeof col === 'function' ? col(u,v,p) : col, uvFn ? uvFn(u,v) : [u,v]]);
+    }
+    const at = (i,j) => pts[j*(nu+1)+i];
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+      for (const q of [at(i,j), at(i+1,j), at(i+1,j+1), at(i,j), at(i+1,j+1), at(i,j+1)]) this.vert(...q);
+    }
+    return this;
+  }
+  sphere(c, r, col, seg = 18, noise = 0, squash = 1) {
+    return this.surf(seg, Math.ceil(seg*0.7), (u,v) => {
+      const a = u*Math.PI*2, b = (v-0.5)*Math.PI;
+      const k = r * (1 + noise*Math.sin(a*5+b*3)*Math.cos(b*7-a*2)*Math.cos(b));
+      return [c[0]+Math.cos(b)*Math.cos(a)*k, c[1]+Math.sin(b)*k*squash, c[2]-Math.cos(b)*Math.sin(a)*k];
+    }, col);
+  }
+  /* dönel yüzey: profile = [[yarıçap, y], ...] */
+  lathe(c, profile, col, seg = 24) {
+    for (let k = 0; k < profile.length-1; k++) {
+      const [r0,y0] = profile[k], [r1,y1] = profile[k+1];
+      this.surf(seg, 1, (u,v) => {
+        const a = u*Math.PI*2, r = r0+(r1-r0)*v;
+        return [c[0]+Math.cos(a)*r, c[1]+y0+(y1-y0)*v, c[2]-Math.sin(a)*r];
+      }, col);
+    }
+    return this;
+  }
+  /* bir yol boyunca boru */
+  tube(path, rad, col, seg = 8, steps = 40) {
+    return this.surf(seg, steps, (u,v) => {
+      const t = Math.min(1, Math.max(0, v));
+      const p = path(t), d = V.norm(V.sub(path(Math.min(1,t+0.004)), path(Math.max(0,t-0.004))));
+      const s = V.norm(V.cross(d, Math.abs(d[1]) > 0.95 ? [1,0,0] : [0,1,0])), q = V.cross(s, d);
+      const a = u*Math.PI*2, r = typeof rad === 'function' ? rad(t) : rad;
+      return V.add(p, V.add(V.mul(s, Math.cos(a)*r), V.mul(q, Math.sin(a)*r)));
+    }, col);
+  }
+  line(a, b, r0, r1, col) { return this.tube(t => V.add(a, V.mul(V.sub(b,a), t)), t => r0+(r1-r0)*t, col, 8, 3); }
+  box(c, s, col, ry = 0) {
+    const [hx,hy,hz] = [s[0]/2, s[1]/2, s[2]/2], co = Math.cos(ry), si = Math.sin(ry);
+    const P = (x,y,z) => [c[0]+x*hx*co+z*hz*si, c[1]+y*hy, c[2]-x*hx*si+z*hz*co];
+    const faces = [[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], [[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],
+      [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]], [[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],
+      [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]], [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]];
+    for (const f of faces) { const [a,b,d,e] = f.map(v => P(...v)); this.tri(a,b,d,col); this.tri(a,d,e,col); }
+    return this;
+  }
+}
+
+class Renderer {
+  constructor(canvas) {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+    if (!gl) throw new Error('WebGL yok');
+    this.gl = gl; this.canvas = canvas;
+    this.lit = this.program(`
+      attribute vec3 aP, aN, aC; attribute vec2 aU;
+      uniform mat4 uVP, uM; varying vec3 vP, vN, vC; varying vec2 vU;
+      void main(){ vec4 w = uM*vec4(aP,1.); vP=w.xyz; vN=mat3(uM)*aN; vC=aC; vU=aU; gl_Position=uVP*w; }`, `
+      precision mediump float;
+      varying vec3 vP, vN, vC; varying vec2 vU;
+      uniform vec3 uCam, uTint, uWarm; uniform float uEmis, uSpec, uTexOn, uTime, uAlpha, uFog; uniform sampler2D uTex;
+      vec3 point(vec3 lp, vec3 col, float r, vec3 N){ vec3 d=lp-vP; float l=length(d); float a=max(0.,1.-l/r); return col*a*a*max(0.,dot(N,d/l)*.7+.3); }
+      void main(){
+        vec3 base = vC*uTint;
+        if(uTexOn>.5){ vec4 t=texture2D(uTex,vU); if(t.a<.45) discard; base*=t.rgb; }
+        vec3 N=normalize(vN), E=normalize(uCam-vP); if(dot(N,E)<0.) N=-N;
+        vec3 L=normalize(vec3(-.45,.75,.5));
+        vec3 light = mix(vec3(.16,.19,.34), vec3(.36,.45,.68), N.y*.5+.5) + vec3(.55,.62,.82)*max(0.,dot(N,L));
+        light += point(vec3(-1.1,2.4,.9), uWarm, 6.2, N);
+        light += point(vec3(3.6,.9,-3.6), vec3(1.1,.62,.24), 4.5, N);
+        light += point(vec3(1.9,2.4,2.8), vec3(.34,.27,.22), 4.5, N);
+        vec3 col = base*light;
+        float sp = pow(max(0.,dot(N,normalize(L+E))), 48.) + pow(max(0.,dot(N,normalize(normalize(vec3(.6,.3,.9))+E))), 90.);
+        col += uSpec*sp*vec3(1.,.93,.82);
+        col += uSpec*pow(1.-max(0.,dot(N,E)),3.)*vec3(.3,.42,.7);
+        col = mix(col, base, uEmis);
+        float f = clamp((distance(uCam,vP)-13.)/30., 0., .85)*uFog;
+        col = mix(col, vec3(.09,.14,.29), f);
+        gl_FragColor = vec4(col, uAlpha);
+      }`);
+    this.pts = this.program(`
+      attribute vec3 aP, aC; attribute vec2 aS;
+      uniform mat4 uVP; uniform float uScale, uTime, uMode, uTwinkle, uCount; varying vec3 vC; varying float vA;
+      void main(){
+        vec3 p=aP; vA=1.; float s=aS.x;
+        if(uMode>.5){ /* kar */
+          float sp=.35+aS.y*.5;
+          p.y = mod(aP.y - uTime*sp, 10.);
+          p.x += sin(uTime*(.4+aS.y)+aS.y*40.)*.35; p.z += cos(uTime*.5+aS.y*23.)*.25;
+          vA = .9*smoothstep(0.,.4,p.y);
+          if(aS.y>uCount) s=0.;
+        } else { vA = 1. - uTwinkle*(.5+.5*sin(uTime*2.6+aS.y*6.283))*.8; }
+        vC=aC; gl_Position=uVP*vec4(p,1.); gl_PointSize=min(90., s*uScale/max(.5,gl_Position.w));
+      }`, `
+      precision mediump float; varying vec3 vC; varying float vA; uniform float uSoft;
+      void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard;
+        float a = uSoft>.5 ? pow(1.-d,2.2)+smoothstep(.34,.1,d) : smoothstep(1.,.2,d);
+        gl_FragColor=vec4(vC, a*vA); }`);
+    this.sky = this.program(`
+      attribute vec2 aP; varying vec2 v; void main(){ v=aP*.5+.5; gl_Position=vec4(aP,.999,1.); }`, `
+      precision mediump float; varying vec2 v; uniform float uTime, uPan;
+      float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+      void main(){
+        vec3 c = mix(vec3(.13,.2,.38), vec3(.045,.07,.18), smoothstep(.3,.75,v.y));
+        c = mix(c, vec3(.015,.025,.09), smoothstep(.7,1.,v.y));
+        float x=v.x+uPan;
+        float band = exp(-pow((v.y-.74-.05*sin(x*5.+uTime*.12)-.025*sin(x*13.-uTime*.2))*11.,2.));
+        c += band*vec3(.04,.22,.19)*(.6+.4*sin(x*23.+uTime*.3));
+        vec2 g=vec2(x*90.,v.y*190.); float r=h(floor(g));
+        if(r>.985 && v.y>.45){ float d=length(fract(g)-.5); c+=smoothstep(.3,0.,d)*(.5+.5*sin(uTime*1.7+r*400.))*vec3(.9,.93,1.); }
+        gl_FragColor=vec4(c,1.);
+      }`);
+    this.quad = this.buffer([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]);
+  }
+  program(vs, fs) {
+    const gl = this.gl, p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const cache = {};
+    return { p, a: n => cache['a'+n] ?? (cache['a'+n] = gl.getAttribLocation(p, n)),
+                u: n => (('u'+n) in cache ? cache['u'+n] : (cache['u'+n] = gl.getUniformLocation(p, n))) };
+  }
+  buffer(data) { const gl = this.gl, b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); return b; }
+  mesh(geo) { return { p: this.buffer(geo.p), n: this.buffer(geo.n), c: this.buffer(geo.c), u: this.buffer(geo.u), count: geo.p.length/3 }; }
+  free(mesh) { if (mesh) for (const k of ['p','n','c','u']) this.gl.deleteBuffer(mesh[k]); }
+  points(list) { /* [x,y,z, r,g,b, boyut, faz] */ return { b: this.buffer(list.flat()), count: list.length }; }
+  texture(source, tex) {
+    const gl = this.gl; tex = tex || gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    for (const [k,v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return tex;
+  }
+  attr(loc, buf, size, stride = 0, offset = 0) {
+    if (loc < 0) return; const gl = this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
+  }
+  resetAttribs() { for (let i = 0; i < 4; i++) this.gl.disableVertexAttribArray(i); }
+  draw(mesh, o = {}) {
+    const gl = this.gl, P = this.lit;
+    this.resetAttribs();
+    this.attr(P.a('aP'), mesh.p, 3); this.attr(P.a('aN'), mesh.n, 3); this.attr(P.a('aC'), mesh.c, 3); this.attr(P.a('aU'), mesh.u, 2);
+    gl.uniformMatrix4fv(P.u('uM'), false, o.m || Renderer.I);
+    gl.uniform3fv(P.u('uTint'), o.tint || [1,1,1]);
+    gl.uniform1f(P.u('uEmis'), o.emis || 0);
+    gl.uniform1f(P.u('uSpec'), o.spec || 0);
+    gl.uniform1f(P.u('uAlpha'), o.alpha ?? 1);
+    gl.uniform1f(P.u('uFog'), o.fog ?? 1);
+    gl.uniform1f(P.u('uTexOn'), o.tex ? 1 : 0);
+    if (o.tex) gl.bindTexture(gl.TEXTURE_2D, o.tex);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+  drawPoints(set, o = {}) {
+    const gl = this.gl, P = this.pts;
+    this.resetAttribs();
+    this.attr(P.a('aP'), set.b, 3, 32, 0); this.attr(P.a('aC'), set.b, 3, 32, 12); this.attr(P.a('aS'), set.b, 2, 32, 24);
+    gl.uniform1f(P.u('uMode'), o.snow ? 1 : 0);
+    gl.uniform1f(P.u('uTwinkle'), o.twinkle || 0);
+    gl.uniform1f(P.u('uSoft'), o.soft ? 1 : 0);
+    gl.uniform1f(P.u('uCount'), o.count ?? 1);
+    gl.drawArrays(gl.POINTS, 0, set.count);
+  }
+}
+Renderer.I = M4.id();
+</script>
+<script>
+'use strict';
+/* Sahnedeki her şeyin geometrisi */
+const TREE = { x: -1.15, z: -0.5, base: 0.55, top: 4.55, radius: 1.65 };
+const SNOWMAN = { x: 1.3, z: 0.9 };
+/* ağacın verilen yükseklikteki yarıçapı (0 = dışarıda) */
+function treeRadius(y) {
+  const t = (y - TREE.base) / (TREE.top - TREE.base);
+  return t < 0 || t > 1 ? 0 : TREE.radius * Math.pow(1 - t, 0.85) + 0.06;
+}
+
+const Scene = {
+  tree() {
+    const g = new Geo(), R = rng(7), tiers = 7, H = TREE.top - TREE.base;
+    g.line([0,0,0], [0,1,0], .24, .2, hex(0x4a2c1c));
+    for (let k = 0; k < tiers; k++) {
+      const t = k / tiers, y = TREE.base + t*H*0.9, r = treeRadius(y)*0.96, h = H*(0.34 - t*0.1), ph = R()*6;
+      const dark = [0.03+t*0.03, 0.19+t*0.08, 0.14+t*0.04];
+      g.surf(56, 5, (u,v) => {
+        const a = u*Math.PI*2 + ph, jag = 1 + 0.13*Math.abs(Math.sin(a*9))*(1-v) - 0.06*(1-v);
+        const rr = r*Math.pow(1-v, 1.12)*jag;
+        return [Math.cos(a)*rr, y + h*v - 0.12*Math.abs(Math.sin(a*9))*Math.pow(1-v,6), -Math.sin(a)*rr];
+      }, (u,v) => V.mul(dark, 0.75 + v*0.75 + 0.18*Math.sin(u*170+v*30)));
+      /* iğne demetleri ve dal uçlarındaki kar */
+      const n = Math.round(150*(1-t*0.6));
+      for (let i = 0; i < n; i++) {
+        const a = R()*Math.PI*2, v = Math.pow(R(), 1.6)*0.7, rr = r*Math.pow(1-v,1.12)*(1.0+R()*0.09);
+        const out = [Math.cos(a), 0, -Math.sin(a)], side = [-out[2], 0, out[0]];
+        const p = [out[0]*rr, y+h*v, out[2]*rr], len = 0.13+R()*0.12, w = 0.035+R()*0.025;
+        const tip = V.add(p, [out[0]*len, -len*(0.35+R()*0.4), out[2]*len]);
+        const snow = v < 0.1 && R() < 0.22;
+        const col = snow ? [0.62,0.74,0.9] : V.mul(dark, 1.05+R()*1.1);
+        g.tri(V.add(p, V.mul(side,w)), V.add(p, V.mul(side,-w)), tip, col, V.norm([out[0], 0.8, out[2]]));
+        g.tri(V.add(p, [0,w,0]), V.add(p, V.mul(side,w*1.6)), tip, V.mul(col,0.85), V.norm([out[0], 0.5, out[2]]));
+      }
+    }
+    return g;
+  },
+  /* altın zincir süs */
+  garland() {
+    const g = new Geo(), turns = 4.2;
+    g.tube(t => {
+      const y = TREE.base + 0.2 + t*(TREE.top - TREE.base - 0.75), a = t*turns*Math.PI*2;
+      const r = treeRadius(y)*1.02 + 0.02;
+      return [Math.cos(a)*r, y - 0.07*Math.abs(Math.sin(a*4)), -Math.sin(a)*r];
+    }, 0.018, hex(0xd9a63f), 6, 420);
+    return g;
+  },
+  /* süs topları: [konum, renk] */
+  baubleSpots() {
+    const R = rng(31), out = [], H = TREE.top - TREE.base;
+    for (let i = 0; i < 46; i++) {
+      const t = 0.04 + 0.86*Math.pow(R(), 1.25), y = TREE.base + t*H, a = i*2.39996, r = treeRadius(y)*1.02;
+      out.push({ p: [Math.cos(a)*r, y, -Math.sin(a)*r], k: i%3, r: 0.075 + R()*0.045 });
+    }
+    return out;
+  },
+  star() {
+    const g = new Geo(), y = TREE.top + 0.14, col = hex(0xffd56a), pts = [];
+    for (let i = 0; i < 10; i++) { const a = Math.PI/2 + i*Math.PI/5, r = i%2 ? 0.13 : 0.34; pts.push([Math.cos(a)*r, y+Math.sin(a)*r, 0]); }
+    for (let i = 0; i < 10; i++) for (const z of [0.09,-0.09]) g.tri([0,y,z], pts[i], pts[(i+1)%10], i%2 ? col : V.mul(col,0.86));
+    return g;
+  },
+  gift(color, ribbon, s) {
+    const g = new Geo();
+    g.box([0,s*0.4,0], [s,s*0.8,s], color);
+    g.box([0,s*0.84,0], [s*1.08,s*0.14,s*1.08], V.mul(color,1.12));
+    g.box([0,s*0.46,0], [s*0.16,s*0.95,s*1.1], ribbon);
+    g.box([0,s*0.46,0], [s*1.1,s*0.95,s*0.16], ribbon);
+    for (const d of [-1,1]) g.tube(t => [d*Math.sin(t*Math.PI)*s*0.3, s*0.92 + Math.sin(t*Math.PI*2)*s*0.12*d*d + Math.sin(t*Math.PI)*s*0.12, Math.sin(t*Math.PI*2)*s*0.1], s*0.04, ribbon, 6, 18);
+    return g;
+  },
+  landscape() {
+    const g = new Geo(), R = rng(99);
+    const hill = (x,z) => {
+      const d = Math.hypot(x*0.8, z);
+      return (d < 4.5 ? 0 : Math.min(1, (d-4.5)/6)) * (Math.sin(x*0.33+1)*Math.cos(z*0.27)*1.3 + 0.5) + Math.sin(x*1.7)*Math.sin(z*1.9)*0.025 - 0.02;
+    };
+    g.surf(80, 80, (u,v) => { const x = (u-0.5)*60, z = (v-0.6)*55; return [x, hill(x,z), z]; },
+      (u,v,p) => V.mul([0.74,0.82,0.96], 0.93 + 0.07*Math.sin(p[0]*3.1)*Math.sin(p[2]*2.7)));
+    const pine = (x,z,s) => {
+      const y = hill(x,z), dark = [0.04,0.13+R()*0.06,0.17];
+      g.line([x,y,z], [x,y+s*0.3,z], s*0.07, s*0.06, hex(0x2c1d18));
+      for (let k = 0; k < 4; k++) {
+        const b = y + s*(0.2+k*0.22), r = s*(0.46-k*0.09);
+        g.lathe([x,0,z], [[r,b], [r*0.45,b+s*0.18]], dark, 9);
+        g.lathe([x,0,z], [[r*0.45,b+s*0.18], [0.01,b+s*0.36]], k > 1 ? [0.5,0.6,0.8] : dark, 9);
+      }
+    };
+    for (let i = 0; i < 75; i++) {
+      const a = R()*Math.PI*2, d = 9 + R()*16, x = Math.cos(a)*d, z = Math.sin(a)*d - 3;
+      if (z < 2.5) pine(x, z, 1.1+R()*1.9);
+    }
+    pine(-4.3,-3.2,2.4); pine(4.9,-6,3.1); pine(-2.8,-6.5,2.2); pine(1.1,-8,2.6);
+    /* dağlar */
+    for (let i = 0; i < 9; i++) {
+      const x = -36 + i*9 + R()*4, h = 6+R()*6, z = -27-R()*5;
+      g.lathe([x,0,z], [[h*1.1,0],[h*0.4,h*0.62]], [0.13,0.19,0.36], 7);
+      g.lathe([x,0,z], [[h*0.4,h*0.62],[0.01,h]], [0.62,0.72,0.95], 7);
+    }
+    /* kulübe */
+    const cx = 3.7, cz = -4.6, wood = hex(0x7a4630);
+    g.box([cx,0.7,cz], [2,1.4,1.5], wood);
+    for (let k = 0; k < 6; k++) g.box([cx,0.14+k*0.23,cz+0.76], [2.06,0.05,0.04], V.mul(wood,0.6));
+    const ridge = 2.35, eave = 1.34, L = cx-1.2, Rg = cx+1.2;
+    for (const s of [-1,1]) {
+      const a = [L,eave,cz+s*1.0], b = [Rg,eave,cz+s*1.0], c = [Rg,ridge,cz], d = [L,ridge,cz];
+      g.tri(a,b,c,[0.86,0.92,1]); g.tri(a,c,d,[0.86,0.92,1]);
+    }
+    for (const x of [cx-1, cx+1]) g.tri([x,1.4,cz-0.75], [x,1.4,cz+0.75], [x,2.22,cz], wood);
+    g.box([cx+0.55,2.2,cz-0.2], [0.28,0.8,0.28], hex(0x8d3b32));
+    g.box([cx+0.55,2.63,cz-0.2], [0.36,0.1,0.36], [0.9,0.94,1]);
+    g.box([cx-0.4,0.45,cz+0.77], [0.46,0.9,0.05], hex(0x3d2016));
+    return g;
+  },
+  windows() {
+    const g = new Geo(), z = -4.6+0.78, frame = hex(0x3d2016);
+    for (const x of [4.1, 4.5]) g.box([x,0.82,z], [0.3,0.38,0.02], hex(0xffc562));
+    g.box([4.3,0.82,z+0.02], [0.75,0.035,0.02], frame);
+    return g;
+  },
+  moon() { return new Geo().sphere([-5.6,7.7,-22], 1.25, [1,0.96,0.84], 24); },
+  /* uzaktan geçen kızak */
+  sleigh() {
+    const g = new Geo(), c = [0.07,0.05,0.1];
+    g.sphere([0,0,0], 0.3, hex(0x8f2530), 10, 0, 0.6); g.sphere([-0.05,0.3,0], 0.16, hex(0xb3303c), 10);
+    g.sphere([-0.05,0.5,0], 0.09, hex(0xf1d9c4), 8); g.sphere([-0.3,0.2,0], 0.2, hex(0x5b4028), 8);
+    g.tube(t => [-0.4+t*0.9, -0.28+Math.pow(t,4)*0.25, 0], 0.025, hex(0xd9a63f), 5, 12);
+    for (let i = 0; i < 3; i++) {
+      const x = 0.95+i*0.7, y = 0.05+i*0.06;
+      g.sphere([x,y,0], 0.18, hex(0x8a5a34), 8, 0, 0.6); g.sphere([x+0.2,y+0.17,0], 0.09, hex(0x8a5a34), 8);
+      for (const dx of [-0.1,0.1]) g.line([x+dx,y,0], [x+dx*2.2,y-0.25,0], 0.025, 0.012, c);
+      g.line([x+0.2,y+0.2,0], [x+0.14,y+0.4,0], 0.012, 0.008, c);
+    }
+    g.sphere([2.66,0.34,0], 0.045, [1,0.15,0.1], 6);
+    g.line([0.2,0.05,0], [2.4,0.25,0], 0.008, 0.008, hex(0xd9a63f));
+    return g;
+  },
+
+  /* ---- kardan adam ---- */
+  snowmanBody() {
+    const g = new Geo(), snow = [0.93,0.95,1];
+    g.sphere([0,0.58,0], 0.68, snow, 34, 0.012, 0.92);
+    g.sphere([0,1.42,0], 0.48, snow, 30, 0.012);
+    g.sphere([0,2.06,0], 0.36, snow, 30, 0.008);
+    const wood = hex(0x5a3a24);
+    for (const s of [-1,1]) {
+      const a = [s*0.42,1.5,0], b = [s*1.02,1.82,0.08];
+      g.line(a, b, 0.045, 0.025, wood);
+      g.line(b, [s*1.2,2.0,0.1], 0.022, 0.012, wood);
+      g.line(b, [s*1.22,1.82,0.14], 0.022, 0.012, wood);
+    }
+    return g;
+  },
+  face(mouth, eyes) {
+    const g = new Geo(), coal = [0.035,0.035,0.05];
+    const onHead = (x,y,push=0) => [x, y, Math.sqrt(Math.max(0, 0.36*0.36 - x*x - (y-2.06)**2)) + push];
+    for (const s of [-1,1]) {
+      if (eyes === 'happy') g.tube(t => onHead(s*0.125 + (t-0.5)*0.11, 2.13 + Math.sin(t*Math.PI)*0.04, 0.012), 0.014, coal, 6, 10);
+      else { g.sphere(onHead(s*0.125,2.14), eyes === 'big' ? 0.058 : 0.042, coal, 10); g.sphere(onHead(s*0.125+0.015,2.155,eyes === 'big' ? 0.055 : 0.038), 0.012, [1,1,1], 6); }
+    }
+    if (mouth === 'smile') for (let i = -3; i <= 3; i++) g.sphere(onHead(i*0.05, 1.905 + i*i*0.0085, 0.008), 0.022, coal, 8);
+    else if (mouth === 'wow') g.sphere(onHead(0,1.91,-0.004), 0.05, coal, 10);
+    else g.tube(t => onHead((t-0.5)*0.24, 1.93 - Math.sin(t*Math.PI)*0.065, 0.008), 0.018, hex(0xb1283a), 6, 14);
+    return g;
+  },
+  nose(kind) {
+    const g = new Geo();
+    if (kind === 'red') return g.sphere([0,2.04,0.38], 0.085, hex(0xd92c3c), 14);
+    g.line([0,2.04,0.33], [0.02,2.0, kind === 'long' ? 0.92 : 0.66], 0.068, 0.006, hex(0xf2842c));
+    return g;
+  },
+  buttons(color) {
+    const g = new Geo();
+    for (const y of [1.56,1.38,1.2]) g.sphere([0, y, Math.sqrt(0.48*0.48 - (y-1.42)**2)+0.005], 0.052, color, 10);
+    return g;
+  },
+  /* atkı: boyanan tuval UV ile sarılır */
+  scarf() {
+    const g = new Geo(), white = [1,1,1];
+    g.surf(64, 8, (u,v) => {
+      const a = -Math.PI*0.5 + u*Math.PI*2, b = (v-0.5)*Math.PI*2;
+      const r = 0.31 + Math.cos(b)*0.085;
+      return [Math.cos(a)*r, 1.79 + Math.sin(b)*0.11 + Math.sin(a*3)*0.008, -Math.sin(a)*r];
+    }, white, (u,v) => [u, v < 0.5 ? v*2 : 2-v*2]);
+    for (const [dx, len, z] of [[0.17, 0.66, 0.05], [0.3, 0.5, 0]]) {
+      g.surf(8, 14, (u,v) => {
+        const y = 1.76 - v*len, x = dx + (u-0.5)*0.2 + v*0.09;
+        const surface = Math.sqrt(Math.max(0, 0.49*0.49 - x*x - (y-1.42)**2));
+        return [x, y, Math.max(surface, 0.3*(1-v*3)) + 0.055 + z + Math.sin(u*9)*0.008];
+      }, white, (u,v) => [v*0.45 + (z ? 0 : 0.5), u]);
+      for (let i = 0; i < 7; i++) {
+        const x = dx + (i/6-0.5)*0.19 + 0.09, y = 1.76-len;
+        const zz = Math.sqrt(Math.max(0, 0.49*0.49 - x*x - (y-1.42)**2)) + 0.055 + z;
+        g.line([x,y,zz], [x+0.01,y-0.09,zz+0.015], 0.012, 0.006, white);
+      }
+    }
+    return g;
+  },
+  hat(kind, color) {
+    const g = new Geo(), y = 2.33, dark = V.mul(color,0.55), white = [0.96,0.97,1], gold = hex(0xf0bd45);
+    if (kind === 'tophat') {
+      g.lathe([0,y,0], [[0,0],[0.42,0],[0.43,0.04],[0.25,0.06],[0.25,0.46],[0,0.47]], color);
+      g.lathe([0,y,0], [[0.258,0.08],[0.258,0.17]], gold);
+    } else if (kind === 'santa') {
+      g.tube(t => [t*t*0.5, y - 0.02 + Math.sin(t*2.2)*0.46, 0], t => 0.27*(1-t)+0.035, color, 18, 24);
+      g.tube(t => [Math.cos(t*Math.PI*2)*0.28, y, -Math.sin(t*Math.PI*2)*0.28], 0.07, white, 10, 40);
+      g.sphere([0.5, y - 0.02 + Math.sin(2.2)*0.46, 0], 0.1, white, 14, 0.06);
+    } else if (kind === 'beanie') {
+      g.surf(28, 8, (u,v) => { const a = u*6.2832, b = v*1.5708, r = 0.325*Math.cos(b)*(1+0.025*Math.sin(a*28)); return [Math.cos(a)*r, y-0.05+Math.sin(b)*0.34, -Math.sin(a)*r]; },
+        (u,v) => Math.floor(v*5)%2 ? white : color);
+      g.tube(t => [Math.cos(t*6.2832)*0.315, y-0.03, -Math.sin(t*6.2832)*0.315], 0.055, dark, 10, 40);
+      g.sphere([0,y+0.33,0], 0.11, white, 14, 0.09);
+    } else if (kind === 'crown') {
+      g.lathe([0,y,0], [[0.24,-0.03],[0.26,0.14]], gold);
+      for (let i = 0; i < 7; i++) {
+        const a = i/7*6.2832 + 0.2, c = Math.cos(a)*0.255, s = -Math.sin(a)*0.255;
+        g.line([c,y+0.12,s], [c*1.08,y+0.34,s*1.08], 0.07, 0.008, gold);
+        g.sphere([c*1.08,y+0.35,s*1.08], 0.03, color, 8);
+      }
+    } else if (kind === 'wizard') {
+      g.lathe([0,y,0], [[0,0],[0.46,0],[0.27,0.05],[0.14,0.4],[0.01,0.82]], color);
+      g.lathe([0,y,0], [[0.268,0.07],[0.245,0.14]], gold);
+    } else if (kind === 'earmuffs') {
+      g.tube(t => { const a = Math.PI*t; return [Math.cos(a)*0.39, 2.1+Math.sin(a)*0.39, 0]; }, 0.028, dark, 8, 24);
+      for (const s of [-1,1]) g.sphere([s*0.385,2.08,0], 0.13, color, 16, 0.07);
+    }
+    return g;
+  },
+  glasses(kind) {
+    const g = new Geo(), col = kind === 'heart' ? hex(0xe0335a) : hex(0x1b1b25), z = 0.375;
+    for (const s of [-1,1]) {
+      g.tube(t => {
+        const a = t*6.2832, x = Math.sin(a), y = Math.cos(a);
+        if (kind === 'heart') return [s*0.125 + 0.085*x*x*x, 2.145 + 0.082*(0.8125*y - 0.3125*Math.cos(2*a) - 0.125*Math.cos(3*a) - 0.0625*Math.cos(4*a)), z];
+        return [s*0.125 + x*0.085, 2.14 + y*0.075, z];
+      }, 0.013, col, 6, 30);
+      g.line([s*0.205,2.15,z], [s*0.35,2.16,0.08], 0.01, 0.01, col);
+    }
+    g.line([-0.04,2.16,z+0.01], [0.04,2.16,z+0.01], 0.01, 0.01, col);
+    return g;
+  },
+  broom() {
+    const g = new Geo();
+    g.line([-1.05,0,0.25], [-1.22,2.15,0.1], 0.03, 0.03, hex(0x8a5a34));
+    for (let i = 0; i < 16; i++) g.line([-1.215,2.03,0.1], [-1.23+(i-8)*0.025, 2.5+Math.sin(i*5)*0.04, 0.1+Math.cos(i*3)*0.08], 0.018, 0.006, hex(0xd8aa52));
+    g.line([-1.23,2.02,0.1], [-1.22,2.12,0.1], 0.06, 0.05, hex(0xa3303a));
+    return g;
+  }
+};
+</script>
+<script>
+'use strict';
+/* Yılbaşı radyosu: telifsiz (kamu malı) ezgiler telefonda canlı çalınır, hazır kayıt yoktur */
+const SONGS = [
+  { title: 'Jingle Bells', bpm: 116, bar: 4, pickup: 0,
+    mel: 'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5 D5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5 D5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 G5 G5 F5 D5 C5:4',
+    ch: 'C C C C F C D G C C C C F C G C' },
+  { title: 'We Wish You a Merry Christmas', bpm: 132, bar: 3, pickup: 1,
+    mel: 'G4 C5 C5:.5 D5:.5 C5:.5 B4:.5 A4 A4 A4 D5 D5:.5 E5:.5 D5:.5 C5:.5 B4 G4 G4 E5 E5:.5 F5:.5 E5:.5 D5:.5 C5 A4 G4:.5 G4:.5 A4 D5 B4 C5:2',
+    ch: 'C F D G E Am F C' },
+  { title: 'Silent Night', bpm: 88, bar: 3, pickup: 0,
+    mel: 'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5 G4 E4 G4:1.5 F4:.5 D4 C4:3',
+    ch: 'C C C C G G C C F F C C F F C C G G C C C G C' },
+  { title: 'O Tannenbaum', bpm: 92, bar: 3, pickup: 1,
+    mel: 'C4 F4:.75 F4:.25 F4 G4 A4:.75 A4:.25 A4:1.5 A4:.5 G4 A4 A#4 E4 G4 F4 C4 F4:.75 F4:.25 F4 G4 A4:.75 A4:.25 A4:1.5 A4:.5 G4 A4 A#4 E4 G4 F4:2',
+    ch: 'F F C F F F C F' },
+  { title: 'Deck the Halls', bpm: 120, bar: 4, pickup: 0,
+    mel: 'G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4 B3 C4:2 G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4 B3 C4:2 D4:1.5 E4:.5 F4 D4 E4:1.5 F4:.5 G4 D4 E4:.5 F#4:.5 G4 A4:.5 B4:.5 C5 B4 A4 G4:2 G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4 D4 C4:2',
+    ch: 'C C G C C C G C G C D G C C F C' },
+  { title: 'Joy to the World', bpm: 100, bar: 4, pickup: 0,
+    mel: 'C5 B4:.75 A4:.25 G4:1.5 F4:.5 E4 D4 C4:1.5 G4:.5 A4:1.5 A4:.5 B4:1.5 B4:.5 C5:2 R:2',
+    ch: 'C G C F G C' }
+];
+const STATIONS = [
+  { id: 'box', name: 'Müzik Kutusu', sub: 'Uykulu, narin', freq: '91.2', speed: 0.85, oct: 1, partials: [[1,1],[3,.22],[6.8,.05]], decay: 1.6, comp: 'arp' },
+  { id: 'piano', name: 'Kış Piyanosu', sub: 'Sıcak ve sakin', freq: '95.7', speed: 0.92, oct: 0, partials: [[1,1],[2,.4],[3,.16],[4,.07]], decay: 1.9, comp: 'block' },
+  { id: 'bells', name: 'Kızak Çanları', sub: 'Neşeli, hızlı', freq: '100.3', speed: 1.12, oct: 0, partials: [[1,1],[2.76,.3],[5.4,.1]], decay: 1.4, comp: 'sleigh' },
+  { id: 'jazz', name: 'Şömine Cazı', sub: 'Salıncaklı ritim', freq: '104.9', speed: 0.95, oct: -1, partials: [[1,1],[2,.55],[3,.2]], decay: 1.1, comp: 'swing' },
+  { id: 'own', name: 'Benim Plaklarım', sub: 'Telefondan eklediklerin', freq: '108.0' }
+];
+const NOTE = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+const hz = m => 440 * Math.pow(2, (m-69)/12);
+function midi(n) { const m = /^([A-G])(#?)(\d)$/.exec(n); return 12*(+m[3]+1) + NOTE[m[1]] + (m[2] ? 1 : 0); }
+
+const Radio = {
+  ctx: null, station: 'box', song: 0, playing: false, volume: 0.6, fire: false,
+  queue: [], cursor: 0, t0: 0, own: [], ownIdx: 0, el: null, onchange: () => {},
+  init() {
+    if (this.ctx) { this.ctx.resume(); return; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* eski iOS */ }
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    const x = this.ctx = new C();
+    this.master = x.createGain(); this.master.gain.value = this.volume;
+    const comp = x.createDynamicsCompressor(); this.master.connect(comp); comp.connect(x.destination);
+    this.bus = x.createGain(); this.bus.connect(this.master);
+    const len = x.sampleRate*2.2, ir = x.createBuffer(2, len, x.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 3); }
+    const rev = x.createConvolver(); rev.buffer = ir; const wet = x.createGain(); wet.gain.value = 0.22;
+    this.bus.connect(rev); rev.connect(wet); wet.connect(this.master);
+    this.noise = x.createBuffer(1, x.sampleRate, x.sampleRate);
+    const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2-1;
+    x.resume();
+    setInterval(() => this.tick(), 90);
+  },
+  tone(t, m, dur, vol, partials, decay, out) {
+    const x = this.ctx, f = hz(m);
+    for (const [mult, amp] of partials) {
+      if (f*mult > 12000) continue;
+      const o = x.createOscillator(), g = x.createGain();
+      o.frequency.value = f*mult;
+      const d = Math.min(decay/Math.sqrt(mult), dur + decay*0.6);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol*amp, t+0.006); g.gain.exponentialRampToValueAtTime(0.0005, t+d);
+      o.connect(g); g.connect(out || this.bus); o.start(t); o.stop(t+d+0.02);
+    }
+  },
+  hiss(t, dur, vol, type, f, out) {
+    const x = this.ctx, s = x.createBufferSource(), fl = x.createBiquadFilter(), g = x.createGain();
+    s.buffer = this.noise; fl.type = type; fl.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t+dur);
+    s.connect(fl); fl.connect(g); g.connect(out || this.bus); s.start(t, Math.random()*0.5, dur+0.02);
+  },
+  /* bir şarkıyı zaman sıralı olay listesine çevirir */
+  arrange(song, st) {
+    const beat = 60/(song.bpm*st.speed), ev = [];
+    const swing = b => st.comp === 'swing' && Math.abs(b%1 - 0.5) < 0.01 ? b + 0.16 : b;
+    let b = 0;
+    for (const tok of song.mel.split(' ')) {
+      const [n, d = '1'] = tok.split(':'), dur = parseFloat(d);
+      if (n !== 'R') ev.push({ t: swing(b)*beat, m: midi(n) + 12*st.oct, d: dur*beat, v: 0.2, k: 'n' });
+      b += dur;
+    }
+    song.ch.split(' ').forEach((name, i) => {
+      const root = 48 + NOTE[name[0]], third = name.endsWith('m') ? 3 : 4, tri = [root, root+third, root+7], at = song.pickup + i*song.bar;
+      const add = (off, m, v, d = 1, k = 'n') => ev.push({ t: (at+off)*beat, m, d: d*beat, v, k });
+      add(0, root-12, 0.14, 2);
+      for (let q = 0; q < song.bar; q++) {
+        if (st.comp === 'arp') { add(q, tri[q%3]+12, 0.05); add(q+0.5, tri[(q+1)%3]+12, 0.035); }
+        if (st.comp === 'block' && q > 0) tri.forEach(m => add(q, m+12, 0.028));
+        if (st.comp === 'sleigh') { add(q, 0, 0.06, 0.1, 's'); add(q+0.5, 0, 0.03, 0.1, 's'); if (q%2) tri.forEach(m => add(q, m+12, 0.03)); }
+        if (st.comp === 'swing') {
+          add(q, [root, root+third, root+7, root+9][q%4]-12, 0.13); add(q+0.66, 0, 0.022, 0.1, 's');
+          if (q%2) tri.concat(root+10).forEach(m => add(q, m+12, 0.025, 0.5));
+        }
+      }
+    });
+    ev.sort((a,c) => a.t - c.t);
+    return { ev, length: (Math.ceil(b) + 2)*beat };
+  },
+  load() {
+    const st = STATIONS.find(s => s.id === this.station);
+    this.arr = this.arrange(SONGS[this.song], st); this.st = st; this.cursor = 0;
+    this.t0 = this.ctx.currentTime + 0.15;
+  },
+  tick() {
+    const x = this.ctx;
+    if (this.fire && Math.random() < 0.55) this.hiss(x.currentTime + Math.random()*0.09, 0.006 + Math.random()*0.025, Math.random()**3*0.35, 'bandpass', 900 + Math.random()*2500, this.master);
+    if (this.fire && Math.random() < 0.1) this.hiss(x.currentTime, 0.5, 0.05, 'lowpass', 220, this.master);
+    if (!this.playing || this.station === 'own' || !this.arr) return;
+    const ahead = x.currentTime + 0.35;
+    /* sekme arka planda kaldıysa birikmiş notaları atla */
+    if (x.currentTime - this.t0 - (this.arr.ev[this.cursor]?.t || 0) > 1) { this.load(); return; }
+    while (this.cursor < this.arr.ev.length && this.t0 + this.arr.ev[this.cursor].t < ahead) {
+      const e = this.arr.ev[this.cursor++], t = this.t0 + e.t;
+      if (e.k === 's') this.hiss(t, 0.09, e.v, 'highpass', 6500);
+      else this.tone(t, e.m, e.d, e.v, this.st.partials, this.st.decay);
+    }
+    if (this.cursor >= this.arr.ev.length && x.currentTime > this.t0 + this.arr.length) { this.song = (this.song+1) % SONGS.length; this.load(); this.onchange(); }
+  },
+  silence() {
+    if (this.el) this.el.pause();
+    if (!this.ctx) return;
+    this.bus.disconnect(); this.bus = this.ctx.createGain(); this.bus.connect(this.master);
+    const rev = this.ctx.createConvolver(), wet = this.ctx.createGain(), len = this.ctx.sampleRate*2, ir = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 3); }
+    rev.buffer = ir; wet.gain.value = 0.22; this.bus.connect(rev); rev.connect(wet); wet.connect(this.master);
+  },
+  play() {
+    this.init(); if (!this.ctx) return;
+    this.silence();
+    if (this.station === 'own') {
+      const tr = this.own[this.ownIdx];
+      this.playing = !!tr;
+      if (tr) {
+        if (!this.el) { this.el = new Audio(); this.el.onended = () => this.next(1); }
+        if (this.el.dataset.id !== tr.id) { if (this.el.src) URL.revokeObjectURL(this.el.src); this.el.src = URL.createObjectURL(tr.blob); this.el.dataset.id = tr.id; }
+        this.el.volume = this.volume;
+        this.el.play().catch(() => { this.playing = false; this.onchange(); });
+      }
+    } else { this.playing = true; this.load(); }
+    this.onchange();
+  },
+  pause() { this.playing = false; this.silence(); this.onchange(); },
+  toggle() { this.playing ? this.pause() : this.play(); },
+  next(dir) {
+    if (this.station === 'own') this.ownIdx = (this.ownIdx + dir + this.own.length) % (this.own.length || 1);
+    else this.song = (this.song + dir + SONGS.length) % SONGS.length;
+    this.play();
+  },
+  tune(id) { this.station = id; this.play(); },
+  setVolume(v) { this.volume = v; if (this.master) this.master.gain.value = v; if (this.el) this.el.volume = v; },
+  nowTitle() { return this.station === 'own' ? (this.own[this.ownIdx]?.name || 'Henüz plak yok') : SONGS[this.song].title; },
+  /* efektler */
+  fx(kind) {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, bell = [[1,1],[2.76,.3]];
+    if (kind === 'chime') [84,88,91,96].forEach((m,i) => this.tone(t+i*0.07, m, 0.2, 0.09, bell, 0.9, this.master));
+    if (kind === 'tap') this.tone(t, 88, 0.05, 0.07, bell, 0.25, this.master);
+    if (kind === 'pof') this.hiss(t, 0.22, 0.35, 'lowpass', 900, this.master);
+    if (kind === 'boom') { this.hiss(t, 1.1, 0.4, 'lowpass', 500, this.master); for (let i = 0; i < 14; i++) this.hiss(t+0.2+Math.random()*0.8, 0.03, 0.12, 'highpass', 3000, this.master); }
+  }
+};
+</script>
+<script>
+'use strict';
+/* Canlı 3B dünya: kamera, ışıklar, kar, parçacıklar, dokunma */
+const LIGHT_MODES = {
+  warm: { name: 'Sıcak altın', cols: [0xffc766, 0xffdd9a], warm: [1.25,0.78,0.36] },
+  multi: { name: 'Rengârenk', cols: [0xff4d5e, 0x45e08a, 0x54b4ff, 0xffd04d, 0xd77bff], warm: [1.0,0.66,0.55] },
+  ice: { name: 'Buz mavisi', cols: [0x9fdcff, 0xe8f7ff, 0x7aa8ff], warm: [0.5,0.72,1.15] },
+  off: { name: 'Kapalı', cols: [], warm: [0.25,0.2,0.18] }
+};
+const BAUBLE_THEMES = {
+  classic: { name: 'Klasik', cols: [0xc3263a, 0xe2ad3f, 0x1f7a5a] },
+  frost: { name: 'Gümüş & mavi', cols: [0xcfdcea, 0x3f78c8, 0x8fc4e8] },
+  candy: { name: 'Şeker', cols: [0xee5c8c, 0x9b6ce0, 0x3fc4bd] }
+};
+
+const World = {
+  r: null, time: 0, yaw: 0, pitch: 0.13, zoom: 1, view: 'home', shift: 0,
+  cam: { target: [0,2.2,0], dist: 16, yaw: 0, pitch: 0.13, shift: 0 },
+  settings: { lights: 'warm', baubles: 'classic', snow: 0.6 },
+  cards: [], gifts: [], sparks: [], balls: [], man: null, parts: {}, hop: 0, sleighT: 6, fireworks: 0, placing: null,
+
+  init(canvas) {
+    const r = this.r = new Renderer(canvas);
+    this.meshes = {
+      land: r.mesh(Scene.landscape()), windows: r.mesh(Scene.windows()), moon: r.mesh(Scene.moon()),
+      tree: r.mesh(Scene.tree()), garland: r.mesh(Scene.garland()), star: r.mesh(Scene.star()),
+      sleigh: r.mesh(Scene.sleigh()), body: r.mesh(Scene.snowmanBody()), scarf: r.mesh(Scene.scarf()), broom: r.mesh(Scene.broom()),
+      ball: r.mesh(new Geo().sphere([0,0,0], 1, [1,1,1], 20)),
+      cap: r.mesh(new Geo().line([0,0.9,0], [0,1.3,0], 0.3, 0.3, hex(0xf0c257))),
+      string: r.mesh(new Geo().line([0,0,0], [0,1,0], 0.008, 0.008, hex(0xf0d79a))),
+      card: r.mesh(this.cardGeo()),
+      shadow: r.mesh((() => { const g = new Geo(); for (let i = 0; i < 24; i++) { const a = i/24*6.2832, b = (i+1)/24*6.2832; g.tri([0,0,0], [Math.cos(a),0,Math.sin(a)], [Math.cos(b),0,Math.sin(b)], [0.2,0.27,0.45], [0,1,0]); } return g; })())
+    };
+    this.baubleSpots = Scene.baubleSpots();
+    const R = rng(5);
+    const flakes = [];
+    for (let i = 0; i < 1500; i++) flakes.push([(R()-0.5)*18, R()*10, (R()-0.62)*15, 0.9,0.95,1, 0.035+Math.pow(R(),3)*0.075, R()]);
+    this.parts.snow = r.points(flakes);
+    this.parts.moonGlow = r.points([[-5.6,7.7,-21, 0.45,0.5,0.7, 6, 0]]);
+    this.parts.glow = r.points([[4.3,0.82,-3.7, 1,0.62,0.2, 1.5, 0], [TREE.x,TREE.top+0.14,TREE.z+0.15, 1,0.8,0.35, 1.3, 0.3]]);
+    this.setLights(this.settings.lights);
+    this.dyn = r.gl.createBuffer();
+    this.resize();
+  },
+  cardGeo() {
+    const g = new Geo(), n = [0,0,1], w = [1,1,1];
+    const P = [[-0.5,-0.5,0,0,0], [0.5,-0.5,0,1,0], [0.5,0.5,0,1,1], [-0.5,0.5,0,0,1]];
+    for (const i of [0,1,2,0,2,3]) g.vert(P[i].slice(0,3), n, w, P[i].slice(3));
+    return g;
+  },
+  setLights(mode) {
+    this.settings.lights = mode;
+    const cols = LIGHT_MODES[mode].cols, list = [], n = 170;
+    for (let i = 0; i < n && cols.length; i++) {
+      const t = i/n, y = TREE.base + 0.12 + t*(TREE.top-TREE.base-0.35), a = t*9*Math.PI*2 + 1.3, rad = treeRadius(y)*1.07;
+      const c = hex(cols[i % cols.length]);
+      list.push([TREE.x + Math.cos(a)*rad, y - 0.05*Math.abs(Math.sin(a*3)), TREE.z - Math.sin(a)*rad, ...c, 0.2, (i*0.37)%1]);
+    }
+    this.parts.lights = list.length ? this.r.points(list) : null;
+  },
+  setSnowman(s, scarfCanvas) {
+    const r = this.r;
+    if (this.man) for (const k of ['face','nose','buttons','hat','glasses']) r.free(this.man[k]);
+    this.man = {
+      face: r.mesh(Scene.face(s.mouth, s.eyes)), nose: r.mesh(Scene.nose(s.nose)),
+      buttons: r.mesh(Scene.buttons(hex(s.buttons))), hat: r.mesh(Scene.hat(s.hat, hex(s.hatColor))),
+      glasses: s.glasses === 'none' ? null : r.mesh(Scene.glasses(s.glasses)), broom: s.broom, scarfOn: s.scarf
+    };
+    this.updateScarf(scarfCanvas);
+  },
+  updateScarf(c) { this.scarfTex = this.r.texture(c, this.scarfTex); },
+  setCards(list) { /* [{id, pos:[x,y,z], canvas, style}] pos ağaca göre */
+    const old = new Map(this.cards.map(c => [c.id, c]));
+    this.cards = list.map(p => {
+      const prev = old.get(p.id); old.delete(p.id);
+      return { id: p.id, pos: p.pos, style: p.style, tex: prev ? prev.tex : this.r.texture(p.canvas) };
+    });
+    for (const c of old.values()) this.r.gl.deleteTexture(c.tex);
+  },
+  setGifts(list) {
+    for (const g of this.gifts) this.r.free(g.mesh);
+    const colors = [[0xc3263a,0xf2d27a], [0x1f7a5a,0xf7f1e3], [0x2f5fb3,0xf2d27a], [0x8a3fa0,0xffd6e5], [0xe2ad3f,0x9c1f33], [0xf1ece2,0xc3263a]];
+    const R = rng(17);
+    this.gifts = list.slice(-10).map((gift, i) => {
+      const [c, rb] = colors[(gift.color ?? i) % colors.length], s = 0.34 + R()*0.14;
+      const a = [0,-0.45,0.45,-0.9,0.9][i%5] + (i>4 ? 0.22 : 0), d = i > 4 ? 2.6 : 2.05;
+      return { id: gift.id, mesh: this.r.mesh(Scene.gift(hex(c), hex(rb), s)), pos: [TREE.x + Math.sin(a)*d, 0, TREE.z + Math.cos(a)*d], ry: R()*1.5-0.7, s };
+    });
+  },
+  go(view) {
+    this.view = view; this.zoom = 1;
+    this.yaw = 0; this.pitch = view === 'home' ? 0.13 : view === 'gifts' ? 0.34 : 0.11;
+  },
+  goalCamera() {
+    const aspect = this.r.canvas.width / this.r.canvas.height, tan = Math.tan(0.375);
+    const V_ = {
+      home: { target: [0.05,2.25,0], halfW: 2.75, halfH: 3.4 },
+      tree: { target: [TREE.x,2.4,TREE.z], halfW: 1.95, halfH: 2.9 },
+      snowman: { target: [SNOWMAN.x,1.38,SNOWMAN.z], halfW: 1.35, halfH: 1.75 },
+      gifts: { target: [TREE.x,0.75,TREE.z], halfW: 2.25, halfH: 1.8 }
+    }[this.view];
+    const usable = 1 - Math.abs(this.shift);
+    const dist = Math.max(V_.halfW/(tan*aspect), V_.halfH/(tan*usable)) * this.zoom;
+    return { target: V_.target, dist, yaw: this.yaw, pitch: this.pitch, shift: this.shift };
+  },
+  resize() {
+    const c = this.r.canvas, d = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(c.clientWidth*d); c.height = Math.round(c.clientHeight*d);
+  },
+  basis() {
+    const c = this.cam, cp = Math.cos(c.pitch);
+    const eye = [c.target[0] + Math.sin(c.yaw)*cp*c.dist, c.target[1] + Math.sin(c.pitch)*c.dist, c.target[2] + Math.cos(c.yaw)*cp*c.dist];
+    const f = V.norm(V.sub(c.target, eye)), right = V.norm(V.cross(f, [0,1,0])), up = V.cross(right, f);
+    return { eye, f, right, up };
+  },
+  matrix(b) {
+    const aspect = this.r.canvas.width/this.r.canvas.height, k = 1/Math.tan(0.375), near = 0.2, far = 90;
+    const P = new Float32Array([k/aspect,0,0,0, 0,k,0,0, 0,-this.cam.shift,(far+near)/(near-far),-1, 0,0,2*far*near/(near-far),0]);
+    const { eye, f, right: s, up: u } = b;
+    const view = new Float32Array([s[0],u[0],-f[0],0, s[1],u[1],-f[1],0, s[2],u[2],-f[2],0, -V.dot(s,eye),-V.dot(u,eye),V.dot(f,eye),1]);
+    return M4.mul(P, view);
+  },
+  /* ekran noktasından ışın */
+  ray(x, y) {
+    const c = this.r.canvas, b = this.basis(), tan = Math.tan(0.375), aspect = c.width/c.height;
+    const nx = x/c.clientWidth*2-1, ny = 1-y/c.clientHeight*2 - this.cam.shift;
+    return { o: b.eye, d: V.norm(V.add(b.f, V.add(V.mul(b.right, nx*tan*aspect), V.mul(b.up, ny*tan)))) };
+  },
+  hitSphere(ray, c, r) {
+    const oc = V.sub(c, ray.o), t = V.dot(oc, ray.d);
+    return t > 0 && V.dot(oc,oc) - t*t < r*r ? t : Infinity;
+  },
+  /* ağaç yüzeyi: ağaca göre yerel nokta döndürür */
+  hitTree(ray) {
+    for (let t = 1; t < 45; t += 0.03) {
+      const p = V.add(ray.o, V.mul(ray.d, t)), x = p[0]-TREE.x, z = p[2]-TREE.z, rad = treeRadius(p[1]);
+      if (rad && x*x + z*z <= rad*rad) return { t, local: [x, p[1], z] };
+    }
+    return null;
+  },
+  cardWorld(c) { /* kartı dalların biraz dışına as */
+    const [x,y,z] = c.pos, len = Math.hypot(x,z) || 1, rad = treeRadius(y) + 0.26;
+    return [TREE.x + x/len*rad, y, TREE.z + z/len*rad];
+  },
+  pick(x, y) {
+    const ray = this.ray(x,y); let best = { t: Infinity, type: 'sky', ray };
+    const test = (t, type, id) => { if (t < best.t) best = { t, type, id, ray }; };
+    for (const c of this.cards) { const p = this.cardWorld(c); if (V.dot(V.sub(ray.o,p), [p[0]-TREE.x,0,p[2]-TREE.z]) > 0) test(this.hitSphere(ray, p, 0.42) - 0.42, 'card', c.id); }
+    for (const g of this.gifts) test(this.hitSphere(ray, [g.pos[0], g.s*0.5, g.pos[2]], g.s*0.75), 'gift', g.id);
+    for (const [cy, rad] of [[0.6,0.7],[1.42,0.52],[2.08,0.45]]) test(this.hitSphere(ray, [SNOWMAN.x,cy,SNOWMAN.z], rad), 'snowman');
+    const tree = this.hitTree(ray); if (tree) test(tree.t, 'tree');
+    return best;
+  },
+  burst(pos, color, n = 40, speed = 2, gravity = 2.5, life = 1.3) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random()*6.2832, b = Math.acos(Math.random()*2-1), s = speed*(0.4+Math.random()*0.6);
+      this.sparks.push({ p: [...pos], v: [Math.sin(b)*Math.cos(a)*s, Math.cos(b)*s, Math.sin(b)*Math.sin(a)*s], c: color, life, max: life, g: gravity, s: 0.09+Math.random()*0.1 });
+    }
+  },
+  throwSnowball(ray) {
+    const dist = 9, to = V.add(ray.o, V.mul(ray.d, ray.d[1] < -0.02 ? Math.min(30, -ray.o[1]/ray.d[1]) : dist));
+    const from = V.add(ray.o, V.add(V.mul(ray.d, 3), [0,-1.2,0]));
+    this.balls.push({ from, to, t: 0 });
+  },
+
+  update(dt) {
+    this.time += dt;
+    const g = this.goalCamera(), k = 1 - Math.exp(-dt*4.2), c = this.cam;
+    for (let i = 0; i < 3; i++) c.target[i] += (g.target[i]-c.target[i])*k;
+    for (const p of ['dist','yaw','pitch','shift']) c[p] += (g[p]-c[p])*k;
+    this.hop = Math.max(0, this.hop - dt);
+    this.sleighT += dt; if (this.sleighT > 38) this.sleighT = 0;
+    if (this.fireworks > 0) {
+      this.fireworks -= dt; this.nextRocket = (this.nextRocket || 0) - dt;
+      if (this.nextRocket <= 0) {
+        this.nextRocket = 0.28 + Math.random()*0.4;
+        const col = hex(LIGHT_MODES.multi.cols[Math.floor(Math.random()*5)]);
+        this.burst([(Math.random()-0.5)*5, 4.6+Math.random()*3.2, -3-Math.random()*3], col, 90, 2.6, 0.9, 2);
+        Radio.fx('boom');
+      }
+    }
+    this.sparks = this.sparks.filter(s => (s.life -= dt) > 0);
+    for (const s of this.sparks) { s.v[1] -= s.g*dt; for (let i = 0; i < 3; i++) { s.v[i] *= 1 - dt*0.9; s.p[i] += s.v[i]*dt; } }
+    this.balls = this.balls.filter(b => {
+      b.t += dt*1.9;
+      if (b.t < 1) return true;
+      this.burst(b.to, [0.95,0.97,1], 34, 1.8, 4, 0.8); Radio.fx('pof'); return false;
+    });
+  },
+  render() {
+    const r = this.r, gl = r.gl, W = r.canvas.width, H = r.canvas.height, b = this.basis(), vp = this.matrix(b), t = this.time, m = this.meshes;
+    gl.viewport(0,0,W,H);
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(r.sky.p); r.resetAttribs(); r.attr(r.sky.a('aP'), r.quad, 2);
+    gl.uniform1f(r.sky.u('uTime'), t); gl.uniform1f(r.sky.u('uPan'), this.cam.yaw*0.3);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+
+    const L = r.lit; gl.useProgram(L.p);
+    gl.uniformMatrix4fv(L.u('uVP'), false, vp); gl.uniform3fv(L.u('uCam'), b.eye);
+    const flicker = 1 + Math.sin(t*2.1)*0.04;
+    gl.uniform3fv(L.u('uWarm'), LIGHT_MODES[this.settings.lights].warm.map(v => v*flicker));
+    r.draw(m.land);
+    r.draw(m.windows, { emis: 1 });
+    r.draw(m.moon, { emis: 0.95, fog: 0 });
+    for (const [x,z,s] of [[TREE.x,TREE.z,1.9],[SNOWMAN.x,SNOWMAN.z,0.85],...this.gifts.map(g => [g.pos[0],g.pos[2],g.s*0.8])])
+      r.draw(m.shadow, { m: M4.trs([x+0.12,0.035,z-0.08], [0,0,0], [s,1,s*0.8]), emis: 1 });
+
+    const tm = M4.trs([TREE.x,0,TREE.z]);
+    r.draw(m.tree, { m: tm });
+    r.draw(m.garland, { m: tm, spec: 0.8, emis: 0.15 });
+    r.draw(m.star, { m: tm, emis: 0.8, spec: 0.6 });
+    const theme = BAUBLE_THEMES[this.settings.baubles].cols.map(hex);
+    for (const s of this.baubleSpots) {
+      /* kartların üstüne süs topu gelmesin */
+      const p = [TREE.x+s.p[0], s.p[1], TREE.z+s.p[2]];
+      if (this.cards.some(c => { const q = this.cardWorld(c); return Math.hypot(q[0]-p[0], q[1]-p[1], q[2]-p[2]) < 0.46; })) continue;
+      const mm = M4.trs(p, [0,0,0], [s.r,s.r,s.r]);
+      r.draw(m.ball, { m: mm, tint: theme[s.k], spec: 0.9, emis: 0.12 });
+      r.draw(m.cap, { m: mm, spec: 0.6 });
+    }
+    for (const g of this.gifts) r.draw(g.mesh, { m: M4.trs(g.pos, [0,g.ry,0]), spec: 0.25 });
+
+    this.cards.forEach((c, i) => {
+      const p = this.cardWorld(c), ry = Math.atan2(p[0]-TREE.x, p[2]-TREE.z), sway = Math.sin(t*1.3+i*2)*0.05;
+      const size = c.style === 'card' ? [0.86,0.66,1] : [0.66,0.66,1];
+      r.draw(m.card, { m: M4.trs(p, [-0.1,ry,sway], size), tex: c.tex, emis: 0.78 });
+      r.draw(m.string, { m: M4.trs([p[0], p[1]+size[1]*0.45, p[2]], [-0.35,ry,0], [1,0.2,1]), emis: 0.6 });
+    });
+
+    /* kardan adam */
+    const hop = this.hop ? Math.abs(Math.sin(this.hop*9))*this.hop*0.3 : 0;
+    const sm = M4.trs([SNOWMAN.x, hop, SNOWMAN.z], [0, -0.14, Math.sin(this.hop*14)*this.hop*0.1]);
+    r.draw(m.body, { m: sm, spec: 0.08 });
+    if (this.man) {
+      r.draw(this.man.face, { m: sm, spec: 0.3 });
+      r.draw(this.man.nose, { m: sm, spec: 0.15 });
+      r.draw(this.man.buttons, { m: sm, spec: 0.6 });
+      r.draw(this.man.hat, { m: sm, spec: 0.12 });
+      if (this.man.glasses) r.draw(this.man.glasses, { m: sm, spec: 0.8 });
+      if (this.man.scarfOn) r.draw(m.scarf, { m: sm, tex: this.scarfTex });
+      if (this.man.broom) r.draw(m.broom, { m: sm });
+    }
+
+    if (this.sleighT < 14) {
+      const x = -11 + this.sleighT*1.6;
+      r.draw(m.sleigh, { m: M4.trs([x, 7.8+Math.sin(this.sleighT*1.4)*0.35, -11], [0,0,Math.cos(this.sleighT*1.4)*0.08], [0.85,0.85,0.85]), emis: 0.55, fog: 0.3 });
+    }
+    for (const ball of this.balls) {
+      const p = V.add(ball.from, V.mul(V.sub(ball.to, ball.from), ball.t)); p[1] += Math.sin(ball.t*Math.PI)*0.8;
+      r.draw(m.ball, { m: M4.trs(p, [0,0,0], [0.12,0.12,0.12]), emis: 0.35 });
+    }
+
+    /* parlayan noktalar ve kar */
+    const P = r.pts; gl.useProgram(P.p);
+    gl.uniformMatrix4fv(P.u('uVP'), false, vp); gl.uniform1f(P.u('uTime'), t);
+    gl.uniform1f(P.u('uScale'), H*0.5/Math.tan(0.375));
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    r.drawPoints(this.parts.moonGlow, { soft: true });
+    r.drawPoints(this.parts.glow, { soft: true, twinkle: 0.15 });
+    if (this.parts.lights) r.drawPoints(this.parts.lights, { soft: true, twinkle: 0.75 });
+    if (this.sparks.length) {
+      const data = new Float32Array(this.sparks.length*8);
+      this.sparks.forEach((s,i) => data.set([...s.p, ...s.c, s.s*(s.life/s.max+0.3), 0], i*8));
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.dyn); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+      r.drawPoints({ b: this.dyn, count: this.sparks.length }, { soft: true });
+    }
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    r.drawPoints(this.parts.snow, { snow: true, count: this.settings.snow });
+    gl.depthMask(true);
+  }
+};
+</script>
+<script>
+'use strict';
+/* Kalıcı kayıt (IndexedDB) ve dosya kaydetme */
+const Store = {
+  db: null, mem: {}, broken: false,
+  async open() {
+    try {
+      this.db = await new Promise((ok, no) => {
+        const q = indexedDB.open('yilbasi-meydani', 1);
+        q.onupgradeneeded = () => q.result.createObjectStore('kv');
+        q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+        setTimeout(() => no(new Error('zaman aşımı')), 3000);
+      });
+    } catch (e) { this.broken = true; }
+  },
+  async get(key, fallback) {
+    if (!this.db) return this.mem[key] ?? fallback;
+    return new Promise(ok => {
+      try {
+        const q = this.db.transaction('kv').objectStore('kv').get(key);
+        q.onsuccess = () => ok(q.result ?? fallback); q.onerror = () => ok(fallback);
+      } catch (e) { ok(fallback); }
+    });
+  },
+  async set(key, value) {
+    this.mem[key] = value;
+    if (!this.db) return false;
+    return new Promise(ok => {
+      try {
+        const tx = this.db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(value, key);
+        tx.oncomplete = () => ok(true); tx.onerror = tx.onabort = () => ok(false);
+      } catch (e) { ok(false); }
+    });
+  }
+};
+let downloadsCap = null;
+if (window.claude?.use) window.claude.use('downloads').then(d => { downloadsCap = d; }).catch(() => {});
+/* true: kaydedildi, false: vazgeçildi ya da olmadı */
+async function saveFile(name, blob) {
+  if (downloadsCap) {
+    try { await downloadsCap.save({ filename: name, data: blob }); return true; } catch (e) { return false; }
+  }
+  const file = new File([blob], name, { type: blob.type });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+  }
+  if (window.claude?.use) return false; /* Claude içindeki görünüm doğrudan indirmeye izin vermiyor */
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return true;
+}
+</script>
+<script>
+'use strict';
+/* Arayüz ve uygulama mantığı */
+(async function () {
+const $ = id => document.getElementById(id);
+const ICON = {
+  home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', tree: 'M12 2l5 7h-3l5 7H5l5-7H7zM12 16v6',
+  man: 'M12 22a6 6 0 100-12 6 6 0 000 12zM12 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM8 4h8M12 14v.1M12 17v.1',
+  radio: 'M4 9h16v11H4zM4 9l13-6M8 17a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM14 13h3M14 16h3', gift: 'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9S9 3 7 5s1 4 5 4zm0 0s3-6 5-4-1 4-5 4z',
+  back: 'M15 5l-7 7 7 7', gear: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6', x: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14',
+  camera: 'M3 8h4l2-3h6l2 3h4v12H3zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z', play: 'M8 5v14l11-7z', pause: 'M8 5v14M16 5v14',
+  next: 'M5 5l10 7-10 7zM19 5v14', prev: 'M19 5L9 12l10 7zM5 5v14'
+};
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)) {
+    if (k === 'html') e.innerHTML = v; /* yalnızca sabit simge metinleri */
+    else if (k.startsWith('on')) e[k] = v;
+    else if (k in e && k !== 'list') e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kids.filter(k => k != null && k !== false));
+  return e;
+}
+const btn = (label, onclick, cls = 'btn', ic) => el('button', { type: 'button', className: cls, onclick }, ic ? el('span', { html: icon(ic), style: 'display:flex' }) : null, label);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600); }
+let hintTimer;
+function hint(msg, keep) {
+  const h = $('hint'); h.replaceChildren(el('span', {}, msg || '')); h.style.opacity = msg ? 1 : 0; clearTimeout(hintTimer);
+  if (msg && !keep) hintTimer = setTimeout(() => h.style.opacity = 0, 4200);
+}
+const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+/* ---------- veriler ---------- */
+await Store.open();
+const DEFAULT_MAN = { hat: 'tophat', hatColor: 0x23283c, nose: 'carrot', eyes: 'coal', mouth: 'smile', buttons: 0x1b1b25, glasses: 'none', scarf: true, broom: true, name: 'Pamuk' };
+const state = {
+  photos: await Store.get('photos', []),
+  gifts: await Store.get('gifts', []),
+  man: { ...DEFAULT_MAN, ...await Store.get('man', {}) },
+  settings: { lights: 'warm', baubles: 'classic', snow: 0.6, station: 'box', volume: 0.6, fire: false, ...await Store.get('settings', {}) },
+  view: 'home', manTab: 'hat', placing: null
+};
+async function save(key) {
+  const ok = await Store.set(key, state[key]);
+  if (!ok && !Store.broken) toast('Kaydedilemedi: telefonda yer kalmamış olabilir.');
+}
+
+/* ---------- atkı tuvali ---------- */
+const scarf = el('canvas', { width: 1024, height: 256 }), sx = scarf.getContext('2d');
+function scarfPreset(kind) {
+  const W = 1024, H = 256;
+  if (kind === 'stripes') { sx.fillStyle = '#c92f45'; sx.fillRect(0,0,W,H); sx.fillStyle = '#fbf5e8'; for (let x = 0; x < W; x += 128) sx.fillRect(x,0,46,H); }
+  if (kind === 'plaid') {
+    sx.fillStyle = '#1f6b52'; sx.fillRect(0,0,W,H);
+    sx.fillStyle = 'rgba(201,47,69,.75)'; for (let x = 0; x < W; x += 128) sx.fillRect(x,0,52,H); for (let y = 20; y < H; y += 110) sx.fillRect(0,y,W,44);
+    sx.fillStyle = 'rgba(243,200,107,.8)'; for (let x = 90; x < W; x += 128) sx.fillRect(x,0,8,H); for (let y = 92; y < H; y += 110) sx.fillRect(0,y,W,8);
+  }
+  if (kind === 'snow') { sx.fillStyle = '#2f5fb3'; sx.fillRect(0,0,W,H); for (let i = 0; i < 22; i++) stamp('❄', 30 + i*47, i%2 ? 70 : 185, 62, '#fbf5e8'); }
+}
+function stamp(ch, x, y, size, color) {
+  sx.fillStyle = color; sx.font = `${size}px serif`; sx.textAlign = 'center'; sx.textBaseline = 'middle';
+  sx.fillText(ch + '\uFE0E', x, y);
+}
+scarfPreset('stripes');
+const savedScarf = await Store.get('scarf', null);
+if (savedScarf) { try { sx.drawImage(await loadImage(savedScarf), 0, 0); } catch (e) { /* bozuk kayıt: varsayılan kalır */ } }
+
+/* ---------- dünya ---------- */
+let world = World;
+try { world.init($('gl')); }
+catch (e) {
+  console.error(e);
+  $('loading').replaceChildren(el('p', {}, 'Bu cihazda 3B sahne açılamadı. Güncel Safari ya da Chrome ile tekrar dene.'));
+  return;
+}
+Object.assign(world.settings, { baubles: state.settings.baubles, snow: state.settings.snow });
+world.setLights(state.settings.lights);
+world.setSnowman(state.man, scarf);
+Object.assign(Radio, { station: state.settings.station, volume: state.settings.volume });
+Radio.own = await Store.get('tracks', []);
+
+/* ---------- kartpostal ---------- */
+const FRAMES = { card: 'Kartpostal', ball: 'Yuvarlak süs', heart: 'Kalp süs' };
+async function postcard(photo) {
+  const img = await loadImage(photo.image), card = photo.style === 'card';
+  const c = el('canvas', { width: 512, height: card ? 392 : 512 }), x = c.getContext('2d');
+  const cover = (dx, dy, w, h) => {
+    const s = Math.max(w/img.width, h/img.height), sw = w/s, sh = h/s;
+    x.drawImage(img, (img.width-sw)/2, (img.height-sh)/2, sw, sh, dx, dy, w, h);
+  };
+  if (card) {
+    x.fillStyle = '#fbf5e8'; x.beginPath(); x.rect(0,0,512,392); x.fill();
+    cover(22, 22, 468, 280);
+    x.strokeStyle = '#c92f45'; x.lineWidth = 6; x.setLineDash([22,14]); x.strokeRect(7,7,498,378); x.setLineDash([]);
+    x.fillStyle = '#2b1c12'; x.textBaseline = 'alphabetic';
+    x.font = 'italic 600 30px Fraunces, Georgia, serif'; x.fillText(photo.caption || 'Mutlu yıllar!', 28, 340, 370);
+    x.font = '700 21px Nunito, sans-serif'; x.fillStyle = '#8a6a50'; x.fillText(photo.from ? '— ' + photo.from : '', 28, 370, 370);
+    x.fillStyle = '#1f6b52'; x.fillRect(420, 314, 66, 58); x.fillStyle = '#fbf5e8'; x.font = '36px serif'; x.textAlign = 'center'; x.fillText('❄\uFE0E', 453, 355);
+  } else {
+    const path = () => {
+      x.beginPath();
+      if (photo.style === 'ball') x.arc(256, 262, 236, 0, 6.2832);
+      else { x.moveTo(256, 492); x.bezierCurveTo(-90, 270, 40, -40, 256, 128); x.bezierCurveTo(472, -40, 602, 270, 256, 492); }
+    };
+    x.save(); path(); x.clip(); cover(0, 0, 512, 512); x.restore();
+    path(); x.strokeStyle = '#e2a93c'; x.lineWidth = 22; x.stroke();
+    path(); x.strokeStyle = '#fbeac0'; x.lineWidth = 6; x.stroke();
+    x.fillStyle = '#e2a93c'; x.fillRect(226, photo.style === 'ball' ? 0 : 92, 60, 40);
+  }
+  return c;
+}
+const cardCache = new Map();
+async function cardCanvas(p) {
+  const key = [p.id, p.style, p.caption, p.from].join('|');
+  if (!cardCache.has(key)) cardCache.set(key, await postcard(p));
+  return cardCache.get(key);
+}
+async function syncCards() {
+  const list = [];
+  for (const p of state.photos) if (p.pos) {
+    try { list.push({ id: [p.id, p.style, p.caption, p.from].join('|'), pos: p.pos, style: p.style, canvas: await cardCanvas(p) }); } catch (e) { console.warn('fotoğraf açılamadı', p.id); }
+  }
+  world.setCards(list);
+}
+const photoById = id => state.photos.find(p => p.id === id);
+
+/* ---------- alt panel / pencere ---------- */
+let sheetCleanup = null;
+function openSheet(title, ...content) {
+  if (sheetCleanup) { sheetCleanup(); sheetCleanup = null; }
+  $('sheetTitle').textContent = title; $('sheetBody').replaceChildren(...content.filter(Boolean)); $('sheet').hidden = false;
+  $('sheet').querySelector('.box').scrollTop = 0; $('sheetClose').focus({ preventScroll: true });
+}
+function closeSheet() { if (sheetCleanup) { sheetCleanup(); sheetCleanup = null; } $('sheet').hidden = true; }
+function confirmSheet(title, text, action, run) {
+  openSheet(title, el('p', { className: 'note', style: 'margin-bottom:14px' }, text),
+    el('div', { className: 'row' }, btn('Vazgeç', closeSheet, 'btn grow'), btn(action, () => { closeSheet(); run(); }, 'btn red grow')));
+}
+const field = (label, input) => el('label', { className: 'field' }, el('span', {}, label), input);
+const chips = (entries, current, pick) => el('div', { className: 'scroll', role: 'group' },
+  ...entries.map(([id, name]) => el('button', { type: 'button', className: 'chip', 'aria-pressed': String(id === current), onclick: () => pick(id) }, name)));
+const swatches = (colors, current, pick) => el('div', { className: 'scroll', role: 'group' },
+  ...colors.map(([c, name]) => el('button', { type: 'button', className: 'swatch', 'aria-label': name, 'aria-pressed': String(c === current), style: `background:#${c.toString(16).padStart(6,'0')}`, onclick: () => pick(c) })));
+
+/* ---------- gezinme ---------- */
+const VIEWS = [['home','Meydan','home'], ['tree','Ağaç','tree'], ['snowman','Kardan Adam','man'], ['radio','Radyo','radio'], ['gifts','Hediyeler','gift']];
+const TITLES = { home: 'Yılbaşı Meydanı', tree: 'Aile Ağacımız', snowman: '', radio: 'Yılbaşı Radyosu', gifts: 'Hediye Köşesi' };
+function show(view) {
+  state.view = view; state.placing = null; closeSheet();
+  world.go(view === 'radio' ? 'home' : view);
+  $('back').hidden = view === 'home';
+  hint({ home: 'Ağaca ya da kardan adama dokun. Gökyüzüne dokunup kartopu at!', tree: 'Parmağınla çevir, iki parmakla yaklaştır.', snowman: '', gifts: 'Açmak için bir hediyeye dokun.', radio: '' }[view]);
+  render();
+}
+function render() {
+  const v = state.view;
+  $('title').textContent = v === 'snowman' ? state.man.name : TITLES[v];
+  $('nav').replaceChildren(...VIEWS.map(([id, name, ic]) => el('button', { type: 'button', 'aria-current': String(id === v), onclick: () => { Radio.fx('tap'); show(id); }, html: icon(ic) + name })));
+  const panel = $('panel'); panel.replaceChildren();
+  ({ tree: treePanel, snowman: manPanel, radio: radioPanel, gifts: giftPanel }[v] || (() => {}))(panel);
+  requestAnimationFrame(fit);
+}
+/* kamera, panelin üstünde kalan boşluğa ortalansın */
+function fit() {
+  const h = $('panel').childElementCount ? $('panel').offsetHeight + 92 : 80;
+  world.shift = Math.max(0, Math.min(0.5, (h - 90) / window.innerHeight));
+}
+
+/* ---------- ağaç ---------- */
+function treePanel(panel) {
+  if (state.placing) {
+    panel.append(el('p', { style: 'text-align:center;font-weight:800;margin-bottom:8px' }, 'Ağaçta asmak istediğin yere dokun'),
+      el('div', { className: 'row' }, btn('Rastgele as', () => hang(state.placing, randomSpot()), 'btn primary grow'), btn('Vazgeç', () => { state.placing = null; render(); }, 'btn grow')));
+    return;
+  }
+  if (state.photos.length) {
+    const strip = el('div', { className: 'scroll thumbs', style: 'margin-bottom:10px' });
+    panel.append(strip);
+    state.photos.forEach(p => {
+      const img = el('img', { alt: '' });
+      strip.append(el('button', { type: 'button', className: p.pos ? '' : 'off', 'aria-label': (p.caption || 'Fotoğraf') + (p.pos ? ', ağaçta' : ', asılmadı'), onclick: () => photoSheet(p.id) }, img));
+      cardCanvas(p).then(c => img.src = c.toDataURL()).catch(() => {});
+    });
+  } else panel.append(el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' }, 'Ağaçta henüz fotoğraf yok. İlk aile kartpostalını sen as!'));
+  panel.append(el('div', { className: 'row' },
+    btn('Fotoğraf ekle', () => $('photoInput').click(), 'btn primary grow', 'plus'),
+    btn('Süsle', decorSheet, 'btn slim'), el('button', { type: 'button', className: 'btn slim', 'aria-label': 'Hatıra fotoğrafı çek', onclick: keepsake, html: icon('camera') })));
+}
+function randomSpot() {
+  let best, score = -1;
+  for (let i = 0; i < 24; i++) {
+    const y = 0.95 + Math.random()*2.4, a = (Math.random()-0.5)*2.6, r = treeRadius(y), p = [Math.sin(a)*r, y, Math.cos(a)*r];
+    const s = Math.min(9, ...state.photos.filter(q => q.pos).map(q => Math.hypot(q.pos[0]-p[0], q.pos[1]-p[1], q.pos[2]-p[2])));
+    if (s > score) { score = s; best = p; }
+  }
+  return best;
+}
+async function hang(id, pos) {
+  const p = photoById(id); if (!p) return;
+  p.pos = pos; state.placing = null; await save('photos'); await syncCards();
+  const w = world.cardWorld({ pos });
+  world.burst(w, [1,0.82,0.4], 36, 1.3, 1.5, 1); Radio.fx('chime'); toast('Ağaca asıldı ✨'); render();
+}
+function startPlacing(id) { closeSheet(); if (state.view !== 'tree') show('tree'); state.placing = id; hint(''); render(); }
+
+/* yüklenen fotoğrafı küçültür (telefonda az yer kaplasın) */
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url), s = Math.min(1, 1000 / Math.max(img.width, img.height));
+    const c = el('canvas', { width: Math.round(img.width*s), height: Math.round(img.height*s) });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.84);
+  } finally { URL.revokeObjectURL(url); }
+}
+$('photoInput').onchange = async e => {
+  const files = [...e.target.files].slice(0, 12); e.target.value = '';
+  if (!files.length) return;
+  toast('Fotoğraf hazırlanıyor…');
+  const added = [];
+  for (const f of files) {
+    try { added.push({ id: uid(), image: await shrink(f), style: 'card', caption: '', from: '', pos: null }); }
+    catch (err) { toast('Bu dosya açılamadı. Başka bir fotoğraf dene.'); }
+  }
+  if (!added.length) return;
+  if (added.length === 1) editPhoto(added[0], true);
+  else {
+    for (const p of added) { p.pos = randomSpot(); state.photos.push(p); }
+    await save('photos'); await syncCards(); Radio.fx('chime'); toast(added.length + ' fotoğraf ağaca asıldı. Yazı eklemek için dokun.'); render();
+  }
+};
+function editPhoto(photo, isNew) {
+  const draft = { ...photo }, preview = el('img', { className: 'preview', alt: 'Kartpostal önizlemesi' });
+  let n = 0;
+  const refresh = async () => { const me = ++n, c = await postcard(draft); if (me === n) preview.src = c.toDataURL(); };
+  const caption = el('input', { value: draft.caption, maxLength: 28, placeholder: 'Mutlu yıllar!', oninput: () => { draft.caption = caption.value.trim(); refresh(); } });
+  const from = el('input', { value: draft.from, maxLength: 24, placeholder: 'Örn. Anneannemden', oninput: () => { draft.from = from.value.trim(); refresh(); } });
+  const styleBox = el('div', { style: 'margin-bottom:12px' });
+  const captions = el('div', {}, field('Kartın yazısı', caption), field('Kimden', from));
+  const styles = () => {
+    styleBox.replaceChildren(chips(Object.entries(FRAMES), draft.style, id => { draft.style = id; styles(); refresh(); }));
+    captions.hidden = draft.style !== 'card';
+  };
+  styles(); refresh();
+  const commit = async hangIt => {
+    Object.assign(photo, draft);
+    if (isNew) state.photos.push(photo);
+    await save('photos'); await syncCards(); closeSheet();
+    if (hangIt) startPlacing(photo.id); else { toast('Kaydedildi'); render(); }
+  };
+  openSheet(isNew ? 'Yeni süs' : 'Süsü düzenle', preview, styleBox, captions,
+    el('div', { className: 'row' }, btn(isNew ? 'Sonra asarım' : 'Kaydet', () => commit(false), 'btn grow'), btn(photo.pos && !isNew ? 'Yerini değiştir' : 'Ağaca as', () => commit(true), 'btn primary grow')));
+}
+async function photoSheet(id) {
+  const p = photoById(id); if (!p) return;
+  const c = await cardCanvas(p);
+  openSheet(p.caption || 'Aile hatırası', el('img', { className: 'preview', src: c.toDataURL(), alt: 'Kartpostal' }),
+    el('div', { className: 'stack' },
+      el('div', { className: 'row' }, btn(p.pos ? 'Yerini değiştir' : 'Ağaca as', () => startPlacing(id), 'btn primary grow'), btn('Düzenle', () => editPhoto(p, false), 'btn grow')),
+      el('div', { className: 'row' },
+        p.pos ? btn('Ağaçtan indir', async () => { p.pos = null; await save('photos'); await syncCards(); closeSheet(); render(); }, 'btn grow') : null,
+        btn('Kartı kaydet', () => c.toBlob(async b => { toast(await saveFile('kartpostal.png', b) ? 'Kart hazır' : 'Burada kaydedilemedi. Resme basılı tutup kaydet.'); }), 'btn grow'),
+        btn('Sil', () => confirmSheet('Fotoğraf silinsin mi?', 'Bu kartpostal albümden de ağaçtan da kaldırılır.', 'Sil', async () => {
+          state.photos = state.photos.filter(q => q.id !== id); await save('photos'); await syncCards(); render();
+        }), 'btn'))));
+}
+function decorSheet() {
+  const body = el('div');
+  const draw = () => body.replaceChildren(
+    el('p', { className: 'label' }, 'Ağaç ışıkları'), chips(Object.entries(LIGHT_MODES).map(([k,v]) => [k, v.name]), state.settings.lights, id => { state.settings.lights = id; world.setLights(id); save('settings'); Radio.fx('tap'); draw(); }),
+    el('p', { className: 'label' }, 'Süs topları'), chips(Object.entries(BAUBLE_THEMES).map(([k,v]) => [k, v.name]), state.settings.baubles, id => { state.settings.baubles = world.settings.baubles = id; save('settings'); Radio.fx('tap'); draw(); }),
+    el('p', { className: 'label' }, 'Kar yağışı'), el('input', { type: 'range', min: 0, max: 1, step: 0.05, value: state.settings.snow, 'aria-label': 'Kar miktarı', oninput: e => { state.settings.snow = world.settings.snow = +e.target.value; }, onchange: () => save('settings') }));
+  draw(); openSheet('Süsleme', body);
+}
+/* sahnenin fotoğrafını çek */
+function keepsake() {
+  closeSheet();
+  world.render();
+  const src = $('gl'), c = el('canvas', { width: src.width, height: src.height }), x = c.getContext('2d');
+  const visible = Math.round(src.height * (1 - Math.min(0.4, world.cam.shift*0.8))), W = src.width, band = Math.round(W*0.24);
+  c.height = visible + band;
+  x.drawImage(src, 0, 0, W, visible, 0, 0, W, visible);
+  x.fillStyle = '#fbf5e8'; x.fillRect(0, visible, W, band);
+  x.textAlign = 'center'; x.fillStyle = '#96192e';
+  x.font = `600 ${Math.round(W*0.085)}px Fraunces, Georgia, serif`; x.fillText('Mutlu Yıllar', W/2, visible + W*0.12);
+  x.font = `700 ${Math.round(W*0.042)}px Nunito, sans-serif`; x.fillStyle = '#1f6b52'; x.fillText('Ailemizden sevgiyle · ' + targetYear(), W/2, visible + W*0.19);
+  c.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    openSheet('Hatıra fotoğrafı', el('img', { className: 'preview', src: url, alt: 'Meydanın fotoğrafı', style: 'border-radius:16px' }),
+      el('p', { className: 'note', style: 'margin-bottom:10px;text-align:center' }, 'Kaydet ya da resme basılı tutup paylaş.'),
+      btn('Kaydet', async () => { toast(await saveFile('yilbasi-hatirasi.png', blob) ? 'Hazır!' : 'Burada kaydedilemedi. Resme basılı tutup kaydet.'); }, 'btn primary grow'));
+    sheetCleanup = () => URL.revokeObjectURL(url);
+  });
+}
+
+/* ---------- kardan adam ---------- */
+const HATS = [['tophat','Silindir'], ['santa','Noel'], ['beanie','Bere'], ['wizard','Sihirbaz'], ['crown','Taç'], ['earmuffs','Kulaklık'], ['none','Şapkasız']];
+const COLORS = [[0x23283c,'Gece'], [0xc92f45,'Kırmızı'], [0x1f7a5a,'Yeşil'], [0x2f5fb3,'Mavi'], [0x8a3fa0,'Mor'], [0xee7aa4,'Pembe'], [0xe2a93c,'Altın'], [0x8a5a34,'Kahve']];
+function setMan(key, value) {
+  state.man[key] = value; world.setSnowman(state.man, scarf); save('man'); world.hop = 0.6; Radio.fx('tap'); render();
+}
+function manPanel(panel) {
+  const m = state.man, tab = state.manTab;
+  panel.append(el('div', { className: 'tabs' }, chips([['hat','Şapka'], ['scarf','Atkı'], ['face','Yüz'], ['extra','Aksesuar']], tab, id => { state.manTab = id; render(); })));
+  if (tab === 'hat') panel.append(chips(HATS, m.hat, v => setMan('hat', v)), el('div', { style: 'margin-top:8px' }, swatches(COLORS, m.hatColor, v => setMan('hatColor', v))));
+  if (tab === 'scarf') panel.append(el('div', { className: 'row' }, btn('Atkıyı boya', paintSheet, 'btn primary grow'), btn(m.scarf ? 'Çıkar' : 'Tak', () => setMan('scarf', !m.scarf))),
+    el('p', { className: 'label' }, 'Hazır desenler'), chips([['stripes','Şeker çubuğu'], ['plaid','Ekose'], ['snow','Kar tanesi']], '', id => { scarfPreset(id); saveScarf(); state.man.scarf = true; setMan('scarf', true); }));
+  if (tab === 'face') panel.append(
+    chips([['coal','Kömür göz'], ['big','İri göz'], ['happy','Gülen göz']], m.eyes, v => setMan('eyes', v)),
+    el('div', { style: 'margin-top:8px' }, chips([['carrot','Havuç burun'], ['long','Upuzun burun'], ['red','Kırmızı burun']], m.nose, v => setMan('nose', v))),
+    el('div', { style: 'margin-top:8px' }, chips([['smile','Gülümseme'], ['grin','Kocaman ağız'], ['wow','Şaşkın']], m.mouth, v => setMan('mouth', v))));
+  if (tab === 'extra') {
+    const name = el('input', { value: m.name, maxLength: 16, 'aria-label': 'Kardan adamın adı', onchange: () => { state.man.name = name.value.trim() || 'Pamuk'; save('man'); render(); toast('Merhaba, ' + state.man.name + '!'); } });
+    panel.append(chips([['none','Gözlüksüz'], ['round','Yuvarlak gözlük'], ['heart','Kalp gözlük']], m.glasses, v => setMan('glasses', v)),
+      el('p', { className: 'label' }, 'Düğme rengi'), swatches(COLORS, m.buttons, v => setMan('buttons', v)),
+      el('div', { className: 'row', style: 'margin-top:8px' }, el('div', { className: 'field', style: 'flex:1;margin:0' }, name), btn(m.broom ? 'Süpürgeyi al' : 'Süpürge ver', () => setMan('broom', !m.broom))));
+  }
+}
+const saveScarf = () => Store.set('scarf', scarf.toDataURL('image/png'));
+function paintSheet() {
+  const view = el('canvas', { id: 'scarfCanvas', width: 1024, height: 256, 'aria-label': 'Atkı boyama alanı' }), vx = view.getContext('2d');
+  const undo = [];
+  let color = 0xfbf5e8, size = 34, tool = 'brush', last = null;
+  const show_ = () => { vx.drawImage(scarf, 0, 0); world.updateScarf(scarf); };
+  const snapshot = () => { undo.push(sx.getImageData(0,0,1024,256)); if (undo.length > 15) undo.shift(); };
+  const css = () => '#' + color.toString(16).padStart(6,'0');
+  const point = e => { const r = view.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*1024, (e.clientY-r.top)/r.height*256]; };
+  const paint = (a, b) => {
+    sx.strokeStyle = css(); sx.lineWidth = size; sx.lineCap = sx.lineJoin = 'round';
+    sx.beginPath(); sx.moveTo(...a); sx.lineTo(b[0]+0.01, b[1]); sx.stroke(); show_();
+  };
+  view.onpointerdown = e => {
+    view.setPointerCapture(e.pointerId); snapshot(); const p = point(e);
+    if (tool === 'fill') { sx.fillStyle = css(); sx.fillRect(0,0,1024,256); show_(); }
+    else if (tool === 'brush') { last = p; paint(p, p); }
+    else { stamp(tool, p[0], p[1], size*2, css()); show_(); }
+  };
+  view.onpointermove = e => { if (last) { const p = point(e); paint(last, p); last = p; } };
+  view.onpointerup = view.onpointercancel = () => last = null;
+  const tools = el('div'), cols = el('div', { style: 'margin:8px 0' });
+  const draw = () => {
+    tools.replaceChildren(chips([['brush','Fırça'], ['fill','Boya kovası'], ['★','★ Yıldız'], ['♥','♥ Kalp'], ['❄','❄ Kar']], tool, t => { tool = t; draw(); }));
+    cols.replaceChildren(swatches([[0xfbf5e8,'Beyaz'], ...COLORS, [0xff8a3d,'Turuncu'], [0x49c6e5,'Turkuaz'], [0x111111,'Siyah']], color, c => { color = c; draw(); }));
+  };
+  draw();
+  openSheet('Atkı atölyesi', view, tools, cols,
+    el('p', { className: 'label' }, 'Fırça boyutu'), el('input', { type: 'range', min: 8, max: 90, value: size, 'aria-label': 'Fırça boyutu', oninput: e => size = +e.target.value }),
+    el('div', { className: 'row', style: 'margin-top:8px' },
+      btn('Geri al', () => { const u = undo.pop(); if (u) { sx.putImageData(u,0,0); show_(); } else toast('Geri alınacak bir şey yok'); }, 'btn grow'),
+      btn('Temizle', () => { snapshot(); sx.fillStyle = '#c92f45'; sx.fillRect(0,0,1024,256); show_(); }, 'btn grow'),
+      btn('Tamam', () => { closeSheet(); if (!state.man.scarf) setMan('scarf', true); world.hop = 0.8; Radio.fx('chime'); }, 'btn primary grow')));
+  show_();
+  sheetCleanup = () => saveScarf();
+}
+
+/* ---------- radyo ---------- */
+function radioPanel(panel) {
+  const st = STATIONS.find(s => s.id === Radio.station);
+  const play = el('button', { type: 'button', className: 'play', 'aria-label': Radio.playing ? 'Duraklat' : 'Çal', html: icon(Radio.playing ? 'pause' : 'play'), onclick: () => Radio.toggle() });
+  panel.append(
+    el('div', { className: 'radio-head' }, el('div', { className: 'freq' }, st.freq), el('div', { className: 'now' }, el('b', {}, Radio.nowTitle()), el('span', { className: 'note' }, Radio.playing ? 'Yayında · ' + st.name : st.name))),
+    el('div', { className: 'row', style: 'justify-content:center;gap:22px;margin-bottom:10px' },
+      el('button', { type: 'button', className: 'round', 'aria-label': 'Önceki', html: icon('prev'), onclick: () => Radio.next(-1) }), play,
+      el('button', { type: 'button', className: 'round', 'aria-label': 'Sonraki', html: icon('next'), onclick: () => Radio.next(1) })),
+    el('div', { className: 'scroll' }, ...STATIONS.map(s => el('button', { type: 'button', className: 'chip station', 'aria-pressed': String(s.id === Radio.station), onclick: () => { state.settings.station = s.id; save('settings'); Radio.tune(s.id); } }, s.name, el('small', {}, s.sub)))),
+    el('input', { type: 'range', min: 0, max: 1, step: 0.02, value: Radio.volume, 'aria-label': 'Ses düzeyi', oninput: e => Radio.setVolume(+e.target.value), onchange: e => { state.settings.volume = +e.target.value; save('settings'); } }),
+    el('div', { className: 'row' },
+      el('button', { type: 'button', className: 'chip', 'aria-pressed': String(Radio.fire), onclick: () => { Radio.init(); Radio.fire = !Radio.fire; render(); } }, 'Şömine çıtırtısı'),
+      Radio.station === 'own' ? btn('Plak ekle', () => $('musicInput').click(), 'chip') : null,
+      Radio.station === 'own' && Radio.own.length ? btn('Bunu sil', async () => { Radio.pause(); Radio.own.splice(Radio.ownIdx, 1); Radio.ownIdx = 0; await Store.set('tracks', Radio.own); render(); }, 'chip') : null));
+}
+Radio.onchange = () => { if (state.view === 'radio') render(); };
+$('musicInput').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  let skipped = 0;
+  for (const f of files) {
+    if (f.size > 25e6 || Radio.own.length >= 20) { skipped++; continue; }
+    Radio.own.push({ id: uid(), name: f.name.replace(/\.[^.]+$/, ''), blob: f });
+  }
+  const ok = await Store.set('tracks', Radio.own);
+  if (files.length > skipped) { Radio.ownIdx = Radio.own.length - 1; Radio.play(); }
+  toast(skipped ? 'Bazı dosyalar eklenmedi (en çok 20 plak, her biri 25 MB).' : ok ? 'Plak eklendi' : 'Plak çalınır ama telefona kaydedilemedi.');
+};
+
+/* ---------- hediyeler ---------- */
+function targetYear() { const n = new Date(); return n.getMonth() === 0 && n.getDate() < 15 ? n.getFullYear() : n.getFullYear() + 1; }
+const midnight = new Date(targetYear(), 0, 1).getTime();
+function giftPanel(panel) {
+  const locked = state.gifts.filter(g => g.locked && Date.now() < midnight).length;
+  panel.append(el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' },
+    state.gifts.length ? `Ağacın altında ${state.gifts.length} hediye var${locked ? ` · ${locked} tanesi gece yarısını bekliyor` : ''}.` : 'Sevdiklerine gizli bir not bırak; ağacın altında hediye paketi olsun.'),
+    el('div', { className: 'row' }, btn('Hediye bırak', newGift, 'btn primary grow', 'plus'), state.gifts.length ? btn('Liste', giftList) : null));
+}
+function newGift() {
+  const to = el('input', { maxLength: 24, placeholder: 'Örn. Babama' }), from = el('input', { maxLength: 24, placeholder: 'Adın' });
+  const msg = el('textarea', { maxLength: 400, placeholder: 'Yeni yılda…' }), err = el('p', { className: 'err', role: 'alert' });
+  let locked = Date.now() < midnight, color = 0;
+  const opts = el('div', { style: 'margin-bottom:12px' });
+  const draw = () => opts.replaceChildren(el('p', { className: 'label' }, 'Ne zaman açılsın?'),
+    chips([['now','Hemen'], ['ny','Yılbaşı gecesi 00.00']], locked ? 'ny' : 'now', v => { locked = v === 'ny'; draw(); }),
+    el('p', { className: 'label' }, 'Paket rengi'), swatches([[0xc3263a,'Kırmızı'], [0x1f7a5a,'Yeşil'], [0x2f5fb3,'Mavi'], [0x8a3fa0,'Mor'], [0xe2ad3f,'Altın'], [0xf1ece2,'Beyaz']],
+      [0xc3263a,0x1f7a5a,0x2f5fb3,0x8a3fa0,0xe2ad3f,0xf1ece2][color], c => { color = [0xc3263a,0x1f7a5a,0x2f5fb3,0x8a3fa0,0xe2ad3f,0xf1ece2].indexOf(c); draw(); }));
+  draw();
+  openSheet('Hediye bırak', field('Kime', to), field('Kimden', from), field('Gizli notun', msg), err, opts,
+    btn('Ağacın altına koy', async () => {
+      to.setAttribute('aria-invalid', String(!to.value.trim())); msg.setAttribute('aria-invalid', String(!msg.value.trim()));
+      if (!to.value.trim() || !msg.value.trim()) { err.textContent = 'Kime olduğunu ve notunu yazmalısın.'; return; }
+      if (state.gifts.length >= 10) { err.textContent = 'Ağacın altı doldu (10 hediye). Listeden birini sil.'; return; }
+      const g = { id: uid(), to: to.value.trim(), from: from.value.trim(), msg: msg.value.trim(), locked, color };
+      state.gifts.push(g); await save('gifts'); world.setGifts(state.gifts); closeSheet(); render(); Radio.fx('chime');
+      const w = world.gifts.find(x => x.id === g.id); world.burst([w.pos[0], 0.5, w.pos[2]], [1,0.82,0.4], 40, 1.5, 2, 1);
+    }, 'btn primary grow'));
+}
+function openGift(id) {
+  const g = state.gifts.find(x => x.id === id); if (!g) return;
+  const remove = btn('Hediyeyi sil', () => confirmSheet('Hediye silinsin mi?', g.to + ' için bırakılan not kaybolur.', 'Sil', async () => {
+    state.gifts = state.gifts.filter(x => x.id !== id); await save('gifts'); world.setGifts(state.gifts); render();
+  }), 'btn');
+  if (g.locked && Date.now() < midnight) {
+    Radio.fx('tap');
+    openSheet(g.to + ' için', el('div', { className: 'letter' }, '🔒 Bu hediye yılbaşı gecesi açılacak.\n\nKalan süre: ' + remaining()), el('div', { className: 'stack' }, remove));
+    return;
+  }
+  const w = world.gifts.find(x => x.id === id);
+  if (w) world.burst([w.pos[0], 0.6, w.pos[2]], [1,0.6,0.5], 70, 2.2, 2.5, 1.4);
+  Radio.fx('chime');
+  openSheet(g.to + ' için', el('div', { className: 'letter' }, g.msg + (g.from ? '\n\n— ' + g.from : '')), el('div', { className: 'stack' }, remove));
+}
+function giftList() {
+  openSheet('Hediyeler', el('div', { className: 'stack' }, ...state.gifts.map(g => btn(`${g.locked && Date.now() < midnight ? '🔒' : '🎁'} ${g.to}${g.from ? ' · ' + g.from + "'dan" : ''}`.replace("'dan", ' gönderdi'), () => openGift(g.id), 'btn'))));
+}
+
+/* ---------- geri sayım ve havai fişek ---------- */
+function remaining() {
+  let s = Math.max(0, Math.floor((midnight - Date.now())/1000));
+  const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+  return (d ? d + ' gün ' : '') + h + ' sa ' + m + ' dk ' + (d ? '' : s%60 + ' sn');
+}
+function celebrate(sec) {
+  closeSheet(); show('home'); hint('');
+  world.fireworks = sec; const g = $('greet'); g.querySelector('strong').textContent = targetYear(); g.hidden = false;
+  clearTimeout(celebrate.t); celebrate.t = setTimeout(() => g.hidden = true, (sec+2)*1000);
+}
+let wasBefore = Date.now() < midnight;
+function clock() {
+  const before = Date.now() < midnight;
+  $('countdown').textContent = before ? targetYear() + "'ye " + remaining() : 'Mutlu yıllar! 🎆';
+  if (wasBefore && !before) celebrate(45);
+  wasBefore = before;
+}
+$('countdown').onclick = () => openSheet('Yeni yıla doğru', el('div', { className: 'letter', style: 'text-align:center' }, Date.now() < midnight ? remaining() : 'Hoş geldin ' + targetYear() + '!'),
+  el('p', { className: 'note', style: 'margin-bottom:10px' }, 'Gece yarısı uygulama açıksa havai fişekler kendiliğinden patlar.'),
+  btn('Havai fişekleri dene', () => celebrate(9), 'btn red grow'));
+
+/* ---------- aile albümü ---------- */
+function settingsSheet() {
+  openSheet('Aile albümü',
+    el('p', { className: 'note', style: 'margin-bottom:12px' }, 'Her şey yalnızca bu telefonda saklanır. Albüm dosyasını WhatsApp ile gönder; ailen "Albüm al" ile kendi ağacına eklesin.'),
+    el('div', { className: 'stack' },
+      btn('Albümü gönder / kaydet', exportAlbum, 'btn primary'), btn('Albüm al', () => $('albumInput').click()),
+      btn('Süsleme ve kar ayarı', decorSheet)),
+    Store.broken ? el('p', { className: 'err', style: 'margin-top:10px' }, 'Dikkat: bu tarayıcı kayda izin vermiyor, kapatınca eklediklerin silinir.') : null);
+}
+async function exportAlbum() {
+  const data = { app: 'yilbasi-meydani', v: 1, photos: state.photos, gifts: state.gifts, man: state.man, scarf: scarf.toDataURL('image/png') };
+  if (await saveFile('aile-albumu.json', new Blob([JSON.stringify(data)], { type: 'application/json' }))) toast('Albüm hazır');
+  else toast('Albüm burada kaydedilemedi. Uygulamayı kendi bağlantısından Safari ile aç.');
+}
+/* dışarıdan gelen veriyi yalnızca beklenen biçimde kabul et */
+const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+const okImage = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length < 2e6;
+$('albumInput').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  try {
+    if (file.size > 40e6) throw new Error('büyük');
+    const d = JSON.parse(await file.text());
+    if (d.app !== 'yilbasi-meydani' || !Array.isArray(d.photos) || !Array.isArray(d.gifts)) throw new Error('biçim');
+    let np = 0, ng = 0;
+    for (const p of d.photos) {
+      if (!p || !okImage(p.image) || state.photos.length >= 40 || photoById(text(p.id,20))) continue;
+      const pos = Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) && treeRadius(p.pos[1]) ? p.pos : null;
+      state.photos.push({ id: text(p.id,20) || uid(), image: p.image, style: Object.hasOwn(FRAMES, p.style) ? p.style : 'card', caption: text(p.caption,28), from: text(p.from,24), pos }); np++;
+    }
+    for (const g of d.gifts) {
+      if (!g || !text(g.msg,400) || state.gifts.length >= 10 || state.gifts.some(x => x.id === g.id)) continue;
+      state.gifts.push({ id: text(g.id,20) || uid(), to: text(g.to,24), from: text(g.from,24), msg: text(g.msg,400), locked: !!g.locked, color: Number.isInteger(g.color) && g.color >= 0 && g.color < 6 ? g.color : 0 }); ng++;
+    }
+    await save('photos'); await save('gifts'); await syncCards(); world.setGifts(state.gifts); closeSheet(); render(); Radio.fx('chime');
+    toast(np || ng ? `${np} fotoğraf, ${ng} hediye eklendi` : 'Albümde yeni bir şey yok');
+  } catch (err) { toast('Bu dosya bir aile albümü değil.'); }
+};
+
+/* ---------- dokunma ---------- */
+const canvas = $('gl'), pointers = new Map();
+let moved = 0, pinch = 0;
+canvas.onpointerdown = e => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 1) moved = 0;
+  if (pointers.size === 2) { const [a,b] = [...pointers.values()]; pinch = Math.hypot(a[0]-b[0], a[1]-b[1]); moved = 99; }
+};
+canvas.onpointermove = e => {
+  const prev = pointers.get(e.pointerId); if (!prev) return;
+  const dx = e.clientX-prev[0], dy = e.clientY-prev[1];
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2) {
+    const [a,b] = [...pointers.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    if (pinch && d) world.zoom = Math.min(1.3, Math.max(0.5, world.zoom * pinch/d));
+    pinch = d; return;
+  }
+  moved += Math.abs(dx) + Math.abs(dy);
+  const limit = world.view === 'home' ? 0.6 : world.view === 'snowman' ? 1.2 : 100;
+  world.yaw = Math.max(-limit, Math.min(limit, world.yaw - dx*0.008));
+  world.pitch = Math.max(0.02, Math.min(0.55, world.pitch + dy*0.004));
+};
+canvas.onpointercancel = e => pointers.delete(e.pointerId);
+canvas.onpointerup = e => {
+  const had = pointers.delete(e.pointerId);
+  if (!had || pointers.size || moved > 10) return;
+  const hit = world.pick(e.clientX, e.clientY);
+  if (state.placing) {
+    const t = world.hitTree(hit.ray);
+    if (t && t.local[1] < TREE.top - 0.5) {
+      /* hafif dokunuşlar gövdenin ortasında kalmasın diye yüzeye taşı */
+      const [x,y,z] = t.local, len = Math.hypot(x,z) || 1, r = treeRadius(y);
+      hang(state.placing, [x/len*r, Math.max(0.8, y), z/len*r]);
+    } else toast('Ağacın yapraklarına dokun');
+    return;
+  }
+  if (hit.type === 'card') { const p = state.photos.find(q => hit.id.startsWith(q.id + '|')); if (p) photoSheet(p.id); }
+  else if (hit.type === 'gift') openGift(hit.id);
+  else if (hit.type === 'tree') { if (state.view !== 'tree') { Radio.fx('chime'); show('tree'); } else world.burst(V.add(hit.ray.o, V.mul(hit.ray.d, hit.t-0.2)), [1,0.85,0.5], 14, 0.9, 1, 0.8); }
+  else if (hit.type === 'snowman') {
+    if (state.view !== 'snowman') { Radio.fx('chime'); show('snowman'); }
+    else { world.hop = 1; Radio.fx('tap'); hint(['Hoş geldin! ⛄', 'Gıdıklanıyorum!', 'Atkıma bayıldım!', 'Sıcak çikolata? Aman, erimeyeyim!'][Math.floor(Math.random()*4)]); }
+  } else { world.throwSnowball(hit.ray); }
+};
+
+/* ---------- başlat ---------- */
+$('back').innerHTML = icon('back'); $('back').onclick = () => show('home');
+$('settings').innerHTML = icon('gear'); $('settings').onclick = settingsSheet;
+$('sheetClose').innerHTML = icon('x'); $('sheetClose').onclick = closeSheet;
+$('sheet').querySelector('.veil').onclick = closeSheet;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+addEventListener('resize', () => { world.resize(); fit(); });
+document.addEventListener('visibilitychange', () => { if (Radio.ctx) document.hidden ? Radio.ctx.suspend() : Radio.ctx.resume(); });
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
+
+await Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]);
+await syncCards(); world.setGifts(state.gifts);
+show('home'); clock(); setInterval(clock, 1000);
+let lastT = performance.now();
+(function frame(now) {
+  const dt = Math.min(0.05, Math.max(0, (now - lastT)/1000)); lastT = now;
+  world.update(dt); world.render();
+  requestAnimationFrame(frame);
+})(lastT);
+$('loading').classList.add('done');
+window.__app = { world, state, show, Radio };
+})();
+</script>
+</body>
+</html>
