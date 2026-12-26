@@ -2,13 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src https://akvaryum-745e6-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Yılbaşı Meydanı</title>
 <meta name="claude:search" content="Karlı bir 3B yılbaşı meydanı. Ağaca fotoğraf kartpostalları asılır, kardan adam süslenir, atkısı boyanır, yılbaşı radyosu dinlenir ve hediye notları bırakılır.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070d22">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{--night:#0a1230;--glass:rgba(13,21,52,.84);--line:rgba(255,232,190,.16);--gold:#f3c86b;--red:#c92f45;--cream:#fbf5e8;--muted:#aab6d8;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Nunito',ui-rounded,-apple-system,'Segoe UI',sans-serif;
@@ -90,6 +92,24 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 .play{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#d63a50,#96192e);display:grid;place-items:center;flex:none}
 
 #greet{position:fixed;left:0;right:0;top:22%;text-align:center;pointer-events:none;z-index:10;animation:pop 1s cubic-bezier(.2,1.4,.3,1)}
+#final{position:fixed;left:0;right:0;top:20%;text-align:center;pointer-events:none;z-index:9;font:600 140px/1 var(--serif);color:var(--gold);text-shadow:0 0 40px rgba(243,200,107,.8);font-variant-numeric:tabular-nums}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;text-align:center}
+.counter div{background:#0a1230;border:1px solid var(--line);border-radius:14px;padding:8px 0}
+.counter b{display:block;font:600 28px var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.counter small{font-size:11px;color:var(--muted);font-weight:800}
+.envelope{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cream);color:#2b1c12;border-radius:14px;padding:12px 14px}
+.envelope i{font-style:normal;font-size:24px}
+.envelope b{display:block;font:600 19px var(--serif);overflow-wrap:anywhere}
+.envelope small{color:#8a6a50;font-weight:800}
+.link{font-size:12px;word-break:break-all;background:#0a1230;border-radius:12px;padding:10px;margin-bottom:10px;-webkit-user-select:text;user-select:text;color:var(--muted)}
+.ticket{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;background:var(--red);padding:6px;border-radius:14px;margin-bottom:12px}
+.ticket button,.ticket span{height:46px;border-radius:7px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.ticket button{background:var(--cream);color:var(--night);font:800 16px var(--sans)}
+.ticket button[aria-pressed=true]{background:var(--gold);box-shadow:inset 0 0 0 3px #96192e;border-radius:50%}
+.ball{width:120px;height:120px;border-radius:50%;margin:4px auto 12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#f3c86b 55%,#a8741c);color:#2a1a05;font:600 56px var(--serif)}
+.drawn{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:12px;font-size:12px;text-align:center}
+.drawn i{font-style:normal;padding:3px 0;border-radius:6px;color:var(--muted)}
+.drawn i.on{background:var(--gold);color:#2a1a05;font-weight:800}
 #greet p{font:600 44px var(--serif);text-shadow:0 0 30px rgba(243,200,107,.8)}
 #greet strong{font:600 76px var(--serif);color:var(--gold);text-shadow:0 0 30px rgba(243,200,107,.6)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
@@ -119,6 +139,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
   <div id="sheetBody"></div>
 </div></div>
 <div id="toast" role="status"></div>
+<div id="final" hidden aria-live="assertive"></div>
 <div id="greet" hidden><p>Mutlu Yıllar</p><strong></strong></div>
 <div id="loading"><div class="flake">❄</div><p>Meydan hazırlanıyor…</p></div>
 <input type="file" id="photoInput" accept="image/*" multiple hidden>
@@ -761,6 +782,7 @@ const Radio = {
 <script>
 'use strict';
 /* Canlı 3B dünya: kamera, ışıklar, kar, parçacıklar, dokunma */
+const CHEST = [TREE.x+0.1, 0, TREE.z+2.45];
 const LIGHT_MODES = {
   warm: { name: 'Sıcak altın', cols: [0xffc766, 0xffdd9a], warm: [1.25,0.78,0.36] },
   multi: { name: 'Rengârenk', cols: [0xff4d5e, 0x45e08a, 0x54b4ff, 0xffd04d, 0xd77bff], warm: [1.0,0.66,0.55] },
@@ -777,13 +799,13 @@ const World = {
   r: null, time: 0, yaw: 0, pitch: 0.13, zoom: 1, view: 'home', shift: 0,
   cam: { target: [0,2.2,0], dist: 16, yaw: 0, pitch: 0.13, shift: 0 },
   settings: { lights: 'warm', baubles: 'classic', snow: 0.6 },
-  cards: [], gifts: [], sparks: [], balls: [], man: null, parts: {}, hop: 0, sleighT: 6, fireworks: 0, placing: null,
+  cards: [], gifts: [], sparks: [], rockets: [], balls: [], man: null, parts: {}, hop: 0, sleighT: 6, fireworks: 0, placing: null,
 
   init(canvas) {
     const r = this.r = new Renderer(canvas);
     this.meshes = {
       land: r.mesh(Scene.landscape()), windows: r.mesh(Scene.windows()), moon: r.mesh(Scene.moon()),
-      tree: r.mesh(Scene.tree()), garland: r.mesh(Scene.garland()), star: r.mesh(Scene.star()),
+      chest: r.mesh(Scene.gift(hex(0xe2ad3f), hex(0xb3203a), 0.66)), tree: r.mesh(Scene.tree()), garland: r.mesh(Scene.garland()), star: r.mesh(Scene.star()),
       sleigh: r.mesh(Scene.sleigh()), body: r.mesh(Scene.snowmanBody()), scarf: r.mesh(Scene.scarf()), broom: r.mesh(Scene.broom()),
       ball: r.mesh(new Geo().sphere([0,0,0], 1, [1,1,1], 20)),
       cap: r.mesh(new Geo().line([0,0.9,0], [0,1.3,0], 0.3, 0.3, hex(0xf0c257))),
@@ -843,7 +865,7 @@ const World = {
     const R = rng(17);
     this.gifts = list.slice(-10).map((gift, i) => {
       const [c, rb] = colors[(gift.color ?? i) % colors.length], s = 0.34 + R()*0.14;
-      const a = [0,-0.45,0.45,-0.9,0.9][i%5] + (i>4 ? 0.22 : 0), d = i > 4 ? 2.6 : 2.05;
+      const a = [-0.55,0.55,-1,1,-1.45][i%5] + (i>4 ? 0.22 : 0), d = i > 4 ? 2.5 : 2.05;
       return { id: gift.id, mesh: this.r.mesh(Scene.gift(hex(c), hex(rb), s)), pos: [TREE.x + Math.sin(a)*d, 0, TREE.z + Math.cos(a)*d], ry: R()*1.5-0.7, s };
     });
   },
@@ -907,6 +929,7 @@ const World = {
     const test = (t, type, id) => { if (t < best.t) best = { t, type, id, ray }; };
     for (const c of this.cards) { const p = this.cardWorld(c); if (V.dot(V.sub(ray.o,p), [p[0]-TREE.x,0,p[2]-TREE.z]) > 0) test(this.hitSphere(ray, p, 0.42) - 0.42, 'card', c.id); }
     for (const g of this.gifts) test(this.hitSphere(ray, [g.pos[0], g.s*0.5, g.pos[2]], g.s*0.75), 'gift', g.id);
+    test(this.hitSphere(ray, [CHEST[0], 0.36, CHEST[2]], 0.46), 'chest');
     for (const [cy, rad] of [[0.6,0.7],[1.42,0.52],[2.08,0.45]]) test(this.hitSphere(ray, [SNOWMAN.x,cy,SNOWMAN.z], rad), 'snowman');
     const tree = this.hitTree(ray); if (tree) test(tree.t, 'tree');
     return best;
@@ -915,6 +938,15 @@ const World = {
     for (let i = 0; i < n; i++) {
       const a = Math.random()*6.2832, b = Math.acos(Math.random()*2-1), s = speed*(0.4+Math.random()*0.6);
       this.sparks.push({ p: [...pos], v: [Math.sin(b)*Math.cos(a)*s, Math.cos(b)*s, Math.sin(b)*Math.sin(a)*s], c: color, life, max: life, g: gravity, s: 0.09+Math.random()*0.1 });
+    }
+  },
+  explode({ p, col, shape }) {
+    if (shape === 0) return this.burst(p, col, 100, 2.7, 0.9, 2);
+    if (shape === 1) { this.burst(p, col, 70, 2.8, 0.9, 1.9); return this.burst(p, [1,0.95,0.8], 40, 1.3, 0.9, 1.6); }
+    for (let i = 0; i < 80; i++) { /* halka ve kalp */
+      const a = i/80*6.2832, x = Math.sin(a);
+      const v = shape === 2 ? [Math.cos(a)*2.6, Math.sin(a)*2.6, 0] : [x*x*x*2.7, (0.8125*Math.cos(a)-0.3125*Math.cos(2*a)-0.125*Math.cos(3*a)-0.0625*Math.cos(4*a))*2.6, 0];
+      this.sparks.push({ p: [...p], v, c: col, life: 2, max: 2, g: 0.5, s: 0.17 });
     }
   },
   throwSnowball(ray) {
@@ -934,11 +966,17 @@ const World = {
       this.fireworks -= dt; this.nextRocket = (this.nextRocket || 0) - dt;
       if (this.nextRocket <= 0) {
         this.nextRocket = 0.28 + Math.random()*0.4;
-        const col = hex(LIGHT_MODES.multi.cols[Math.floor(Math.random()*5)]);
-        this.burst([(Math.random()-0.5)*5, 4.6+Math.random()*3.2, -3-Math.random()*3], col, 90, 2.6, 0.9, 2);
-        Radio.fx('boom');
+        const x = (Math.random()-0.5)*4.6, z = -3-Math.random()*2.5;
+        this.rockets.push({ p: [x, 0.5, z], top: 4.6+Math.random()*3, col: hex(LIGHT_MODES.multi.cols[Math.floor(Math.random()*5)]), shape: Math.floor(Math.random()*4) });
       }
     }
+    this.rockets = this.rockets.filter(k => {
+      k.p[1] += dt*8;
+      this.sparks.push({ p: [...k.p], v: [(Math.random()-0.5)*0.3, -0.6, 0], c: [1,0.8,0.45], life: 0.35, max: 0.35, g: 1, s: 0.1 });
+      if (k.p[1] < k.top) return true;
+      this.explode(k);
+        Radio.fx('boom'); return false;
+    });
     this.sparks = this.sparks.filter(s => (s.life -= dt) > 0);
     for (const s of this.sparks) { s.v[1] -= s.g*dt; for (let i = 0; i < 3; i++) { s.v[i] *= 1 - dt*0.9; s.p[i] += s.v[i]*dt; } }
     this.balls = this.balls.filter(b => {
@@ -963,7 +1001,7 @@ const World = {
     r.draw(m.land);
     r.draw(m.windows, { emis: 1 });
     r.draw(m.moon, { emis: 0.95, fog: 0 });
-    for (const [x,z,s] of [[TREE.x,TREE.z,1.9],[SNOWMAN.x,SNOWMAN.z,0.85],...this.gifts.map(g => [g.pos[0],g.pos[2],g.s*0.8])])
+    for (const [x,z,s] of [[TREE.x,TREE.z,1.9],[SNOWMAN.x,SNOWMAN.z,0.85],[CHEST[0],CHEST[2],0.55],...this.gifts.map(g => [g.pos[0],g.pos[2],g.s*0.8])])
       r.draw(m.shadow, { m: M4.trs([x+0.12,0.035,z-0.08], [0,0,0], [s,1,s*0.8]), emis: 1 });
 
     const tm = M4.trs([TREE.x,0,TREE.z]);
@@ -979,6 +1017,7 @@ const World = {
       r.draw(m.ball, { m: mm, tint: theme[s.k], spec: 0.9, emis: 0.12 });
       r.draw(m.cap, { m: mm, spec: 0.6 });
     }
+    r.draw(m.chest, { m: M4.trs(CHEST, [0,0.25,0]), spec: 0.6, emis: 0.18 });
     for (const g of this.gifts) r.draw(g.mesh, { m: M4.trs(g.pos, [0,g.ry,0]), spec: 0.25 });
 
     this.cards.forEach((c, i) => {
@@ -1085,6 +1124,89 @@ async function saveFile(name, blob) {
 </script>
 <script>
 'use strict';
+/* Aile kutusu: davetliler gönderir, yalnızca kutu sahibi okuyabilir.
+   Her gönderi sahibin açık anahtarıyla şifrelenir; veritabanında okunamaz halde bekler,
+   sahibin telefonuna kaydedilince oradan silinir. */
+const DB_URL = 'https://akvaryum-745e6-default-rtdb.europe-west1.firebasedatabase.app';
+const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i+0x8000)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+const EC = { name: 'ECDH', namedCurve: 'P-256' };
+
+const Family = {
+  /* Claude içindeki görünüm dış bağlantıya izin vermez */
+  available: !window.claude && !!window.crypto?.subtle && location.protocol === 'https:',
+  async boxId(pub) { return b64(await crypto.subtle.digest('SHA-256', unb64(pub))).slice(0, 22); },
+  async createOwner() {
+    const pair = await crypto.subtle.generateKey(EC, false, ['deriveKey']);
+    const pub = b64(await crypto.subtle.exportKey('raw', pair.publicKey));
+    return { pub, key: pair.privateKey };
+  },
+  link(pub) { return location.origin + location.pathname + '#aile=' + pub; },
+  invited() { const m = /^#aile=([A-Za-z0-9_-]{87})$/.exec(location.hash); return m ? m[1] : null; },
+  async aes(privateKey, publicRaw, use) {
+    const other = await crypto.subtle.importKey('raw', unb64(publicRaw), EC, false, []);
+    return crypto.subtle.deriveKey({ name: 'ECDH', public: other }, privateKey, { name: 'AES-GCM', length: 256 }, false, [use]);
+  },
+  async seal(ownerPub, data) {
+    const eph = await crypto.subtle.generateKey(EC, false, ['deriveKey']);
+    const key = await this.aes(eph.privateKey, ownerPub, 'encrypt'), iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)));
+    return { e: b64(await crypto.subtle.exportKey('raw', eph.publicKey)), iv: b64(iv), c: b64(c) };
+  },
+  async open(privateKey, msg) {
+    const key = await this.aes(privateKey, msg.e, 'decrypt');
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(msg.iv) }, key, unb64(msg.c));
+    return JSON.parse(new TextDecoder().decode(plain));
+  },
+  async request(path, options) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(DB_URL + path, { ...options, signal: ctl.signal });
+      if (!r.ok) throw Object.assign(new Error('sunucu ' + r.status), { status: r.status });
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  },
+  async send(ownerPub, id, data) {
+    const box = await this.boxId(ownerPub);
+    await this.request(`/yilbasi/${box}/${id}.json`, { method: 'PUT', body: JSON.stringify(await this.seal(ownerPub, data)) });
+  },
+  /* handle(id, veri) true dönerse gönderi kalıcı kaydedilmiştir ve sunucudan silinir */
+  async collect(owner, handle) {
+    const box = await this.boxId(owner.pub);
+    const all = await this.request(`/yilbasi/${box}.json`) || {};
+    for (const [id, msg] of Object.entries(all)) {
+      let data = null;
+      try { data = await this.open(owner.key, msg); } catch (e) { console.warn('açılamayan gönderi', id); }
+      if (data && !await handle(id, data)) continue;
+      await this.request(`/yilbasi/${box}/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+    }
+  }
+};
+</script>
+<script>
+'use strict';
+/* Tombala: tamamen telefonda çalışır, internete hiçbir şey göndermez */
+const Tombala = {
+  rand(n) { const max = Math.floor(2**32/n)*n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= max); return a[0] % n; },
+  shuffle(list) { for (let i = list.length-1; i > 0; i--) { const j = this.rand(i+1); [list[i], list[j]] = [list[j], list[i]]; } return list; },
+  /* 3 sıra x 9 sütun, her sırada 5 sayı, her sütunda en az 1 */
+  card() {
+    let rows;
+    do rows = [0,1,2].map(() => this.shuffle([0,1,2,3,4,5,6,7,8]).slice(0,5));
+    while ([0,1,2,3,4,5,6,7,8].some(c => !rows.some(r => r.includes(c))));
+    const grid = [0,1,2].map(() => Array(9).fill(0));
+    for (let c = 0; c < 9; c++) {
+      const from = c ? c*10 : 1, to = c === 8 ? 90 : c*10+9, used = rows.map((r,i) => r.includes(c) ? i : -1).filter(i => i >= 0);
+      const nums = this.shuffle(Array.from({ length: to-from+1 }, (_,i) => from+i)).slice(0, used.length).sort((a,b) => a-b);
+      used.forEach((row, i) => grid[row][c] = nums[i]);
+    }
+    return grid;
+  },
+  lines(grid, marks) { return grid.filter(row => row.every(n => !n || marks.includes(n))).length; }
+};
+</script>
+<script>
+'use strict';
 /* Arayüz ve uygulama mantığı */
 (async function () {
 const $ = id => document.getElementById(id);
@@ -1123,6 +1245,8 @@ const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onlo
 await Store.open();
 const DEFAULT_MAN = { hat: 'tophat', hatColor: 0x23283c, nose: 'carrot', eyes: 'coal', mouth: 'smile', buttons: 0x1b1b25, glasses: 'none', scarf: true, broom: true, name: 'Pamuk' };
 const state = {
+  letters: null, owner: await Store.get('owner', null), me: await Store.get('me', ''), outbox: await Store.get('outbox', []), snowmen: await Store.get('snowmen', []),
+  guest: Family.available ? Family.invited() : null,
   photos: await Store.get('photos', []),
   gifts: await Store.get('gifts', []),
   man: { ...DEFAULT_MAN, ...await Store.get('man', {}) },
@@ -1232,13 +1356,13 @@ const swatches = (colors, current, pick) => el('div', { className: 'scroll', rol
   ...colors.map(([c, name]) => el('button', { type: 'button', className: 'swatch', 'aria-label': name, 'aria-pressed': String(c === current), style: `background:#${c.toString(16).padStart(6,'0')}`, onclick: () => pick(c) })));
 
 /* ---------- gezinme ---------- */
-const VIEWS = [['home','Meydan','home'], ['tree','Ağaç','tree'], ['snowman','Kardan Adam','man'], ['radio','Radyo','radio'], ['gifts','Hediyeler','gift']];
-const TITLES = { home: 'Yılbaşı Meydanı', tree: 'Aile Ağacımız', snowman: '', radio: 'Yılbaşı Radyosu', gifts: 'Hediye Köşesi' };
+const VIEWS = [['home','Meydan','home'], ['tree','Ağaç','tree'], ['snowman','Kardan Adam','man'], ['radio','Radyo','radio'], ['gifts','Mektuplar','gift']];
+const TITLES = { home: 'Yılbaşı Meydanı', tree: 'Aile Ağacımız', snowman: '', radio: 'Yılbaşı Radyosu', gifts: 'Yılbaşı Kutusu' };
 function show(view) {
   state.view = view; state.placing = null; closeSheet();
   world.go(view === 'radio' ? 'home' : view);
   $('back').hidden = view === 'home';
-  hint({ home: 'Ağaca ya da kardan adama dokun. Gökyüzüne dokunup kartopu at!', tree: 'Parmağınla çevir, iki parmakla yaklaştır.', snowman: '', gifts: 'Açmak için bir hediyeye dokun.', radio: '' }[view]);
+  hint({ home: 'Ağaca ya da kardan adama dokun. Gökyüzüne dokunup kartopu at!', tree: 'Parmağınla çevir, iki parmakla yaklaştır.', snowman: '', gifts: 'Altın kutu gece yarısı açılır.', radio: '' }[view]);
   render();
 }
 function render() {
@@ -1246,7 +1370,7 @@ function render() {
   $('title').textContent = v === 'snowman' ? state.man.name : TITLES[v];
   $('nav').replaceChildren(...VIEWS.map(([id, name, ic]) => el('button', { type: 'button', 'aria-current': String(id === v), onclick: () => { Radio.fx('tap'); show(id); }, html: icon(ic) + name })));
   const panel = $('panel'); panel.replaceChildren();
-  ({ tree: treePanel, snowman: manPanel, radio: radioPanel, gifts: giftPanel }[v] || (() => {}))(panel);
+  ({ home: homePanel, tree: treePanel, snowman: manPanel, radio: radioPanel, gifts: giftPanel }[v] || (() => {}))(panel);
   requestAnimationFrame(fit);
 }
 /* kamera, panelin üstünde kalan boşluğa ortalansın */
@@ -1314,10 +1438,11 @@ $('photoInput').onchange = async e => {
   if (!added.length) return;
   if (added.length === 1) editPhoto(added[0], true);
   else {
-    for (const p of added) { p.pos = randomSpot(); state.photos.push(p); }
+    for (const p of added) { p.pos = randomSpot(); state.photos.push(p); if (state.guest) sendPhoto(p); }
     await save('photos'); await syncCards(); Radio.fx('chime'); toast(added.length + ' fotoğraf ağaca asıldı. Yazı eklemek için dokun.'); render();
   }
 };
+const sendPhoto = p => queue({ type: 'photo', sender: state.me, photo: { image: p.image, style: p.style, caption: p.caption, from: p.from || state.me } });
 function editPhoto(photo, isNew) {
   const draft = { ...photo }, preview = el('img', { className: 'preview', alt: 'Kartpostal önizlemesi' });
   let n = 0;
@@ -1332,13 +1457,15 @@ function editPhoto(photo, isNew) {
   };
   styles(); refresh();
   const commit = async hangIt => {
+    const fresh = isNew && state.guest;
     Object.assign(photo, draft);
     if (isNew) state.photos.push(photo);
     await save('photos'); await syncCards(); closeSheet();
+    if (fresh) sendPhoto(photo);
     if (hangIt) startPlacing(photo.id); else { toast('Kaydedildi'); render(); }
   };
   openSheet(isNew ? 'Yeni süs' : 'Süsü düzenle', preview, styleBox, captions,
-    el('div', { className: 'row' }, btn(isNew ? 'Sonra asarım' : 'Kaydet', () => commit(false), 'btn grow'), btn(photo.pos && !isNew ? 'Yerini değiştir' : 'Ağaca as', () => commit(true), 'btn primary grow')));
+    el('div', { className: 'row' }, btn(isNew ? (state.guest ? 'Gönder' : 'Sonra asarım') : 'Kaydet', () => commit(false), 'btn grow'), btn(photo.pos && !isNew ? 'Yerini değiştir' : isNew && state.guest ? 'Gönder ve as' : 'Ağaca as', () => commit(true), 'btn primary grow')));
 }
 async function photoSheet(id) {
   const p = photoById(id); if (!p) return;
@@ -1390,6 +1517,7 @@ function setMan(key, value) {
 }
 function manPanel(panel) {
   const m = state.man, tab = state.manTab;
+  if (state.guest) panel.append(el('div', { className: 'row', style: 'margin-bottom:8px' }, btn('Kardan adamımı gönder', () => queue({ type: 'snowman', sender: state.me, man: state.man, scarf: scarf.toDataURL('image/png') }), 'btn primary grow')));
   panel.append(el('div', { className: 'tabs' }, chips([['hat','Şapka'], ['scarf','Atkı'], ['face','Yüz'], ['extra','Aksesuar']], tab, id => { state.manTab = id; render(); })));
   if (tab === 'hat') panel.append(chips(HATS, m.hat, v => setMan('hat', v)), el('div', { style: 'margin-top:8px' }, swatches(COLORS, m.hatColor, v => setMan('hatColor', v))));
   if (tab === 'scarf') panel.append(el('div', { className: 'row' }, btn('Atkıyı boya', paintSheet, 'btn primary grow'), btn(m.scarf ? 'Çıkar' : 'Tak', () => setMan('scarf', !m.scarf))),
@@ -1475,48 +1603,206 @@ $('musicInput').onchange = async e => {
 function targetYear() { const n = new Date(); return n.getMonth() === 0 && n.getDate() < 15 ? n.getFullYear() : n.getFullYear() + 1; }
 const midnight = new Date(targetYear(), 0, 1).getTime();
 function giftPanel(panel) {
-  const locked = state.gifts.filter(g => g.locked && Date.now() < midnight).length;
-  panel.append(el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' },
-    state.gifts.length ? `Ağacın altında ${state.gifts.length} hediye var${locked ? ` · ${locked} tanesi gece yarısını bekliyor` : ''}.` : 'Sevdiklerine gizli bir not bırak; ağacın altında hediye paketi olsun.'),
-    el('div', { className: 'row' }, btn('Hediye bırak', newGift, 'btn primary grow', 'plus'), state.gifts.length ? btn('Liste', giftList) : null));
+  if (state.guest) {
+    panel.append(el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' }, 'Mektubun kapalı olarak aile kutusuna gider. Onu yalnızca davet bağlantısını gönderen kişi görür.'),
+      btn('Mektup yaz', newGift, 'btn primary grow', 'plus'));
+    return;
+  }
+  const n = state.gifts.length;
+  panel.append(el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' }, n ? `Kutuda ${n} mektup var.` + (Date.now() < midnight ? ' Kapalılar gece 00.00\'da açılır.' : ' Artık açabilirsin!') : 'Kutu henüz boş.'),
+    el('div', { className: 'row' }, btn('Mektup yaz', newGift, 'btn primary grow', 'plus'), btn('Kutuya bak', giftList)),
+    state.snowmen.length ? el('div', { style: 'margin-top:8px' }, btn(`Gelen kardan adamlar (${state.snowmen.length})`, snowmenList, 'btn grow')) : null);
 }
+const PACKS = [0xc3263a,0x1f7a5a,0x2f5fb3,0x8a3fa0,0xe2ad3f,0xf1ece2];
 function newGift() {
-  const to = el('input', { maxLength: 24, placeholder: 'Örn. Babama' }), from = el('input', { maxLength: 24, placeholder: 'Adın' });
-  const msg = el('textarea', { maxLength: 400, placeholder: 'Yeni yılda…' }), err = el('p', { className: 'err', role: 'alert' });
+  const to = el('input', { maxLength: 24, placeholder: 'Örn. Beyza' }), from = el('input', { maxLength: 24, placeholder: 'Örn. Hale', value: state.me });
+  const msg = el('textarea', { maxLength: 600, placeholder: 'Canım…' }), err = el('p', { className: 'err', role: 'alert' });
   let locked = Date.now() < midnight, color = 0;
   const opts = el('div', { style: 'margin-bottom:12px' });
-  const draw = () => opts.replaceChildren(el('p', { className: 'label' }, 'Ne zaman açılsın?'),
-    chips([['now','Hemen'], ['ny','Yılbaşı gecesi 00.00']], locked ? 'ny' : 'now', v => { locked = v === 'ny'; draw(); }),
-    el('p', { className: 'label' }, 'Paket rengi'), swatches([[0xc3263a,'Kırmızı'], [0x1f7a5a,'Yeşil'], [0x2f5fb3,'Mavi'], [0x8a3fa0,'Mor'], [0xe2ad3f,'Altın'], [0xf1ece2,'Beyaz']],
-      [0xc3263a,0x1f7a5a,0x2f5fb3,0x8a3fa0,0xe2ad3f,0xf1ece2][color], c => { color = [0xc3263a,0x1f7a5a,0x2f5fb3,0x8a3fa0,0xe2ad3f,0xf1ece2].indexOf(c); draw(); }));
+  const draw = () => opts.replaceChildren(
+    ...(state.guest ? [] : [el('p', { className: 'label' }, 'Ne zaman açılsın?'), chips([['now','Hemen'], ['ny','Gece 00.00']], locked ? 'ny' : 'now', v => { locked = v === 'ny'; draw(); })]),
+    el('p', { className: 'label' }, 'Zarf / paket rengi'), swatches(PACKS.map((c,i) => [c, ['Kırmızı','Yeşil','Mavi','Mor','Altın','Beyaz'][i]]), PACKS[color], c => { color = PACKS.indexOf(c); draw(); }));
   draw();
-  openSheet('Hediye bırak', field('Kime', to), field('Kimden', from), field('Gizli notun', msg), err, opts,
-    btn('Ağacın altına koy', async () => {
-      to.setAttribute('aria-invalid', String(!to.value.trim())); msg.setAttribute('aria-invalid', String(!msg.value.trim()));
-      if (!to.value.trim() || !msg.value.trim()) { err.textContent = 'Kime olduğunu ve notunu yazmalısın.'; return; }
-      if (state.gifts.length >= 10) { err.textContent = 'Ağacın altı doldu (10 hediye). Listeden birini sil.'; return; }
-      const g = { id: uid(), to: to.value.trim(), from: from.value.trim(), msg: msg.value.trim(), locked, color };
-      state.gifts.push(g); await save('gifts'); world.setGifts(state.gifts); closeSheet(); render(); Radio.fx('chime');
-      const w = world.gifts.find(x => x.id === g.id); world.burst([w.pos[0], 0.5, w.pos[2]], [1,0.82,0.4], 40, 1.5, 2, 1);
-    }, 'btn primary grow'));
+  const send = btn(state.guest ? 'Kutuya gönder' : 'Kutuya koy', async () => {
+    to.setAttribute('aria-invalid', String(!to.value.trim())); msg.setAttribute('aria-invalid', String(!msg.value.trim())); from.setAttribute('aria-invalid', String(!from.value.trim()));
+    if (!to.value.trim() || !from.value.trim() || !msg.value.trim()) { err.textContent = 'Kimden, kime ve mektubu yazmalısın.'; return; }
+    send.disabled = true;
+    const g = { id: uid(), to: to.value.trim(), from: from.value.trim(), msg: msg.value.trim(), locked, color };
+    state.me = g.from; Store.set('me', state.me);
+    if (state.guest) { closeSheet(); await queue({ type: 'letter', gift: g }); world.burst([CHEST[0],0.6,CHEST[2]], [1,0.82,0.4], 50, 1.6, 2, 1.2); Radio.fx('chime'); return; }
+    state.gifts.push(g); await save('gifts'); world.setGifts(state.gifts); closeSheet(); render(); Radio.fx('chime');
+    world.burst([CHEST[0],0.6,CHEST[2]], [1,0.82,0.4], 50, 1.6, 2, 1.2);
+  }, 'btn primary grow');
+  openSheet('Mektup yaz', field('Kimden', from), field('Kime (zarfın üstüne yazılır)', to), field('Mektubun', msg), err, opts, send);
+}
+function envelope(g) {
+  const closed = g.locked && Date.now() < midnight;
+  return el('button', { type: 'button', className: 'envelope', onclick: () => openGift(g.id), style: `border-left:8px solid #${PACKS[g.color || 0].toString(16).padStart(6,'0')}` },
+    el('i', {}, closed ? '🔒' : '✉️'), el('span', {}, el('b', {}, g.to), el('small', {}, 'Gönderen: ' + (g.from || 'gizli'))));
+}
+function giftList() {
+  if (state.guest) return show('gifts');
+  openSheet('Yılbaşı Kutusu', counter(), el('div', { className: 'stack' }, ...(state.gifts.length ? state.gifts.map(envelope) : [el('p', { className: 'note' }, 'Henüz mektup yok.')])));
+}
+function letterImage(g) {
+  const c = el('canvas', { width: 1080, height: 1350 }), x = c.getContext('2d');
+  x.fillStyle = '#96192e'; x.fillRect(0,0,1080,1350); x.fillStyle = '#fbf5e8'; x.fillRect(50,50,980,1250);
+  x.fillStyle = '#96192e'; x.font = '600 68px Fraunces, Georgia, serif'; x.fillText(g.to + ',', 110, 180, 860);
+  x.fillStyle = '#2b1c12'; x.font = '600 42px Fraunces, Georgia, serif';
+  let y = 280;
+  for (const para of g.msg.split('\n')) {
+    let line = '';
+    for (const ch of Array.from(para)) {
+      if (x.measureText(line + ch).width > 860) { const cut = line.lastIndexOf(' '); const head = cut > 0 ? line.slice(0,cut) : line; x.fillText(head, 110, y); y += 60; line = line.slice(head.length).trimStart(); }
+      line += ch;
+    }
+    x.fillText(line, 110, y); y += 60;
+    if (y > 1140) break;
+  }
+  x.fillStyle = '#1f6b52'; x.textAlign = 'right'; x.fillText('— ' + g.from, 970, 1230, 860);
+  return c;
 }
 function openGift(id) {
   const g = state.gifts.find(x => x.id === id); if (!g) return;
-  const remove = btn('Hediyeyi sil', () => confirmSheet('Hediye silinsin mi?', g.to + ' için bırakılan not kaybolur.', 'Sil', async () => {
+  const remove = btn('Sil', () => confirmSheet('Mektup silinsin mi?', g.to + ' için yazılan mektup kaybolur.', 'Sil', async () => {
     state.gifts = state.gifts.filter(x => x.id !== id); await save('gifts'); world.setGifts(state.gifts); render();
   }), 'btn');
   if (g.locked && Date.now() < midnight) {
     Radio.fx('tap');
-    openSheet(g.to + ' için', el('div', { className: 'letter' }, '🔒 Bu hediye yılbaşı gecesi açılacak.\n\nKalan süre: ' + remaining()), el('div', { className: 'stack' }, remove));
+    openSheet(g.to + ' için', counter(), el('div', { className: 'letter' }, `🔒 ${g.from} bir mektup gönderdi. Gece 00.00'da açılacak.`), el('div', { className: 'stack' }, btn('Kutuya dön', giftList), remove));
     return;
   }
-  const w = world.gifts.find(x => x.id === id);
-  if (w) world.burst([w.pos[0], 0.6, w.pos[2]], [1,0.6,0.5], 70, 2.2, 2.5, 1.4);
-  Radio.fx('chime');
-  openSheet(g.to + ' için', el('div', { className: 'letter' }, g.msg + (g.from ? '\n\n— ' + g.from : '')), el('div', { className: 'stack' }, remove));
+  world.burst([CHEST[0],0.8,CHEST[2]], [1,0.6,0.5], 70, 2.2, 2.5, 1.4); Radio.fx('chime');
+  openSheet(g.to + ' için', el('div', { className: 'letter' }, g.msg + '\n\n— ' + g.from),
+    el('div', { className: 'stack' }, btn(g.to + ' kişisine gönder', () => letterImage(g).toBlob(async b => toast(await saveFile('mektup.png', b) ? 'Hazır!' : 'Burada kaydedilemedi.')), 'btn primary'), btn('Kutuya dön', giftList), remove));
 }
-function giftList() {
-  openSheet('Hediyeler', el('div', { className: 'stack' }, ...state.gifts.map(g => btn(`${g.locked && Date.now() < midnight ? '🔒' : '🎁'} ${g.to}${g.from ? ' · ' + g.from + "'dan" : ''}`.replace("'dan", ' gönderdi'), () => openGift(g.id), 'btn'))));
+
+/* ---------- tombala ---------- */
+const game = await Store.get('tombala', { card: null, marks: [], drawn: [] });
+const saveGame = () => Store.set('tombala', game);
+function homePanel(panel) { panel.append(el('div', { className: 'row' }, btn('Tombala oyna', tombalaCard, 'btn primary grow'))); }
+function tombalaCard() {
+  if (!game.card) { game.card = Tombala.card(); game.marks = []; saveGame(); }
+  const status = el('p', { style: 'text-align:center;font-weight:800;margin-bottom:10px', role: 'status' });
+  const show_ = () => { const n = Tombala.lines(game.card, game.marks); status.textContent = ['Çekilen numaraya dokunup işaretle.', '1. çinko! 🎉', '2. çinko! 🎉🎉', 'TOMBALA! 🏆'][n]; return n; };
+  const ticket = el('div', { className: 'ticket' }, ...game.card.flat().map(n => n ? el('button', { type: 'button', 'aria-pressed': String(game.marks.includes(n)), onclick: e => {
+    const before = Tombala.lines(game.card, game.marks), on = !game.marks.includes(n);
+    game.marks = on ? [...game.marks, n] : game.marks.filter(m => m !== n);
+    e.currentTarget.setAttribute('aria-pressed', String(on)); saveGame(); Radio.fx('tap');
+    if (show_() > before) { Radio.fx('chime'); if (Tombala.lines(game.card, game.marks) === 3) { closeSheet(); world.fireworks = 7; toast('TOMBALA! 🏆'); } }
+  } }, String(n)) : el('span')));
+  show_();
+  openSheet('Tombala kartım', ticket, status, el('div', { className: 'stack' },
+    btn('Numaraları ben çekeceğim', tombalaCaller, 'btn primary'),
+    btn('Yeni kart al', () => confirmSheet('Yeni kart alınsın mı?', 'İşaretlerin silinir.', 'Yeni kart', () => { game.card = null; saveGame(); tombalaCard(); }))));
+}
+function tombalaCaller() {
+  const last = game.drawn[game.drawn.length-1];
+  openSheet('Numara çek', el('div', { className: 'ball', role: 'status' }, last ? String(last) : '?'),
+    el('p', { className: 'note', style: 'text-align:center;margin-bottom:10px' }, 'Numarayı yüksek sesle söyle, herkes kendi kartında işaretlesin.'),
+    el('div', { className: 'row' }, btn(game.drawn.length < 90 ? 'Numara çek' : 'Torba bitti', () => {
+      const left = Array.from({ length: 90 }, (_,i) => i+1).filter(n => !game.drawn.includes(n));
+      if (!left.length) return;
+      game.drawn.push(left[Tombala.rand(left.length)]); saveGame(); Radio.fx('chime'); tombalaCaller();
+    }, 'btn primary grow'), btn('Kartım', tombalaCard)),
+    el('div', { className: 'drawn' }, ...Array.from({ length: 90 }, (_,i) => el('i', { className: game.drawn.includes(i+1) ? 'on' : '' }, String(i+1)))),
+    el('div', { className: 'stack', style: 'margin-top:12px' }, btn('Yeni oyun (torbayı doldur)', () => confirmSheet('Yeni oyun başlasın mı?', 'Çekilen numaralar silinir.', 'Başlat', () => { game.drawn = []; saveGame(); tombalaCaller(); }))));
+}
+
+/* ---------- aile kutusu ---------- */
+/* davetli: gönderilemeyenler sırada bekler, bağlantı gelince yeniden denenir */
+let flushing = false;
+async function queue(data) {
+  state.outbox.push({ id: uid(), box: state.guest, data }); await Store.set('outbox', state.outbox);
+  toast('Gönderiliyor…'); await flush(true);
+}
+async function flush(announce) {
+  if (flushing || !Family.available) return; flushing = true;
+  let error = null;
+  while (state.outbox.length) {
+    const item = state.outbox[0];
+    try { await Family.send(item.box, item.id, item.data); } catch (e) { error = e; break; }
+    state.outbox.shift(); await Store.set('outbox', state.outbox);
+  }
+  flushing = false;
+  if (announce) toast(!error ? 'Gönderildi ✉️' : error.status === 401 || error.status === 403 ? 'Aile kutusu henüz açılmamış. Sonra tekrar denenecek.' : 'İnternet yok gibi. Sonra tekrar denenecek.');
+}
+/* sahip: gelenleri al, telefona kaydet */
+let collecting = false;
+async function receive(id, d) {
+  if (!d || typeof d !== 'object') return true;
+  /* sınır dolduysa sunucuda bekletilir, silinmez */
+  if ((d.type === 'photo' && state.photos.length >= 200) || (d.type === 'letter' && state.gifts.length >= 200) || (d.type === 'snowman' && state.snowmen.length >= 30)) return false;
+  if (d.type === 'photo' && okImage(d.photo?.image)) {
+    if (!photoById(id)) {
+      const hung = state.photos.filter(p => p.pos).length;
+      state.photos.push({ id, image: d.photo.image, style: Object.hasOwn(FRAMES, d.photo.style) ? d.photo.style : 'card', caption: text(d.photo.caption,28), from: text(d.photo.from,24), pos: hung < 30 ? randomSpot() : null });
+    }
+    if (!await Store.set('photos', state.photos)) return false;
+    await syncCards(); toast('📷 ' + (text(d.sender,24) || 'Ailenden biri') + ' fotoğraf gönderdi');
+  } else if (d.type === 'letter' && text(d.gift?.msg,600)) {
+    const g = d.gift;
+    if (!state.gifts.some(x => x.id === id)) state.gifts.push({ id, to: text(g.to,24), from: text(g.from,24), msg: text(g.msg,600), locked: true, color: Number.isInteger(g.color) && g.color >= 0 && g.color < 6 ? g.color : 0 });
+    if (!await Store.set('gifts', state.gifts)) return false;
+    world.setGifts(state.gifts); toast('✉️ Kutuya yeni bir mektup düştü');
+  } else if (d.type === 'snowman' && d.man && okImage(d.scarf)) {
+    if (!state.snowmen.some(x => x.id === id)) state.snowmen.push({ id, from: text(d.sender,24), man: cleanMan(d.man), scarf: d.scarf });
+    if (!await Store.set('snowmen', state.snowmen)) return false;
+    toast('⛄ Yeni bir kardan adam geldi');
+  } else return true;
+  Radio.fx('chime');
+  return true;
+}
+async function collect(manual) {
+  if (!state.owner || state.guest || collecting || !Family.available || document.hidden) return;
+  if (Store.broken) { if (manual) toast('Bu tarayıcı kayda izin vermiyor, gelenler alınmadı.'); return; }
+  collecting = true;
+  const before = state.gifts.length + state.photos.length + state.snowmen.length;
+  try {
+    await Family.collect(state.owner, receive);
+    const changed = state.gifts.length + state.photos.length + state.snowmen.length !== before;
+    if (changed && $('sheet').hidden) render();
+    if (manual && !changed) toast('Yeni bir şey yok');
+  } catch (e) {
+    if (manual) toast(e.status === 401 || e.status === 403 ? 'Veritabanı izni henüz verilmemiş.' : 'Bağlanılamadı. İnternetini kontrol et.');
+  }
+  collecting = false;
+}
+const HEX = v => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
+function cleanMan(m) {
+  const out = { ...DEFAULT_MAN }, pick = (k, list) => { if (list.includes(m[k])) out[k] = m[k]; };
+  pick('hat', HATS.map(h => h[0])); pick('nose', ['carrot','long','red']); pick('eyes', ['coal','big','happy']); pick('mouth', ['smile','grin','wow']); pick('glasses', ['none','round','heart']);
+  if (HEX(m.hatColor)) out.hatColor = m.hatColor; if (HEX(m.buttons)) out.buttons = m.buttons;
+  out.scarf = !!m.scarf; out.broom = !!m.broom; out.name = text(m.name,16) || 'Pamuk';
+  return out;
+}
+function snowmenList() {
+  openSheet('Gelen kardan adamlar', el('div', { className: 'stack' }, ...state.snowmen.map(s => btn(`⛄ ${s.man.name} · ${s.from || 'aileden'}`, async () => {
+    try { sx.clearRect(0,0,1024,256); sx.drawImage(await loadImage(s.scarf), 0, 0, 1024, 256); } catch (e) { toast('Atkı açılamadı'); }
+    state.man = { ...s.man }; world.setSnowman(state.man, scarf); save('man'); saveScarf(); show('snowman'); world.hop = 1;
+  }, 'btn'))));
+}
+async function familySheet() {
+  if (state.guest) return openSheet('Aile kutusu', el('p', { className: 'note' }, 'Eklediğin fotoğraf, mektup ve gönderdiğin kardan adam, sana bu bağlantıyı gönderen kişinin telefonuna gider. Diğer davetliler göremez.'));
+  if (!Family.available) return openSheet('Aile kutusu', el('p', { className: 'note' }, 'Aile kutusu yalnızca GitHub bağlantından (tandogan.github.io) açtığında çalışır.'));
+  if (!state.owner) {
+    openSheet('Aile kutusu kur', el('p', { className: 'note', style: 'margin-bottom:12px' }, 'Bu telefon kutunun sahibi olur. Davet bağlantınla giren herkesin ekledikleri yalnızca buraya gelir. Bunu bir kez, hep kullanacağın tarayıcıda yap.'),
+      btn('Kutumu kur', async () => {
+        try { const owner = await Family.createOwner(); if (!await Store.set('owner', owner)) throw new Error('kayıt'); state.owner = owner; familySheet(); }
+        catch (e) { toast('Bu tarayıcıda kurulamadı. Gizli sekmedeysen kapatıp tekrar dene.'); }
+      }, 'btn primary grow'));
+    return;
+  }
+  const link = Family.link(state.owner.pub);
+  openSheet('Davet bağlantın', el('p', { className: 'note', style: 'margin-bottom:8px' }, 'Gruba bunu gönder. Sen kendi normal bağlantını kullan.'), el('div', { className: 'link' }, link),
+    el('div', { className: 'stack' },
+      btn('Bağlantıyı kopyala', async () => { try { await navigator.clipboard.writeText(link); toast('Kopyalandı. WhatsApp\'a yapıştır.'); } catch (e) { toast('Yazıya basılı tutup kopyala.'); } }, 'btn primary'),
+      btn('Gelenleri şimdi al', () => collect(true)),
+      btn('Bağlantıyı yenile', () => confirmSheet('Yeni bağlantı oluşturulsun mu?', 'Bağlantı yabancı birine gittiyse kullan. Eski bağlantı artık sana bir şey ulaştıramaz; yenisini aileye tekrar göndermelisin.', 'Yenile', async () => {
+        await collect(false);
+        try { const owner = await Family.createOwner(); if (!await Store.set('owner', owner)) throw new Error('kayıt'); state.owner = owner; familySheet(); }
+        catch (e) { toast('Yenilenemedi, eski bağlantı geçerli.'); }
+      }))));
 }
 
 /* ---------- geri sayım ve havai fişek ---------- */
@@ -1530,28 +1816,43 @@ function celebrate(sec) {
   world.fireworks = sec; const g = $('greet'); g.querySelector('strong').textContent = targetYear(); g.hidden = false;
   clearTimeout(celebrate.t); celebrate.t = setTimeout(() => g.hidden = true, (sec+2)*1000);
 }
-let wasBefore = Date.now() < midnight;
-function clock() {
-  const before = Date.now() < midnight;
-  $('countdown').textContent = before ? targetYear() + "'ye " + remaining() : 'Mutlu yıllar! 🎆';
-  if (wasBefore && !before) celebrate(45);
-  wasBefore = before;
+function counter() {
+  const box = el('div', { className: 'counter' });
+  const draw = () => {
+    const t = Math.max(0, Math.floor((midnight - Date.now())/1000));
+    box.replaceChildren(...[[Math.floor(t/86400),'GÜN'], [Math.floor(t%86400/3600),'SAAT'], [Math.floor(t%3600/60),'DAKİKA'], [t%60,'SANİYE']]
+      .map(([v,name]) => el('div', {}, el('b', {}, String(v)), el('small', {}, name))));
+    if (box.isConnected) setTimeout(draw, 1000);
+  };
+  draw(); setTimeout(draw, 1000);
+  return box;
 }
-$('countdown').onclick = () => openSheet('Yeni yıla doğru', el('div', { className: 'letter', style: 'text-align:center' }, Date.now() < midnight ? remaining() : 'Hoş geldin ' + targetYear() + '!'),
-  el('p', { className: 'note', style: 'margin-bottom:10px' }, 'Gece yarısı uygulama açıksa havai fişekler kendiliğinden patlar.'),
+/* 00.00 ve 00.12'de havai fişek */
+const SHOWS = [midnight, midnight + 12*60000];
+let previous = Date.now();
+function clock() {
+  const now = Date.now(), before = now < midnight, left = Math.ceil((midnight - now)/1000);
+  $('countdown').textContent = before ? targetYear() + "'ye " + remaining() : 'Mutlu yıllar! 🎆';
+  const final = $('final'); final.hidden = !(left > 0 && left <= 60); final.textContent = left;
+  if (SHOWS.some(t => previous < t && now >= t)) celebrate(60);
+  previous = now;
+}
+$('countdown').onclick = () => openSheet('Yeni yıla doğru', Date.now() < midnight ? counter() : el('div', { className: 'letter', style: 'text-align:center' }, 'Hoş geldin ' + targetYear() + '!'),
+  el('p', { className: 'note', style: 'margin-bottom:10px' }, 'Uygulama açıksa 00.00 ve 00.12\'de havai fişekler kendiliğinden patlar.'),
   btn('Havai fişekleri dene', () => celebrate(9), 'btn red grow'));
 
 /* ---------- aile albümü ---------- */
 function settingsSheet() {
-  openSheet('Aile albümü',
-    el('p', { className: 'note', style: 'margin-bottom:12px' }, 'Her şey yalnızca bu telefonda saklanır. Albüm dosyasını WhatsApp ile gönder; ailen "Albüm al" ile kendi ağacına eklesin.'),
+  openSheet('Ayarlar',
+    el('p', { className: 'note', style: 'margin-bottom:12px' }, 'Eklediklerin bu telefonda saklanır. Albüm dosyasında fotoğraflar vardır, mektuplar eklenmez.'),
     el('div', { className: 'stack' },
+      btn('Aile kutusu ve davet', familySheet, 'btn red'),
       btn('Albümü gönder / kaydet', exportAlbum, 'btn primary'), btn('Albüm al', () => $('albumInput').click()),
       btn('Süsleme ve kar ayarı', decorSheet)),
     Store.broken ? el('p', { className: 'err', style: 'margin-top:10px' }, 'Dikkat: bu tarayıcı kayda izin vermiyor, kapatınca eklediklerin silinir.') : null);
 }
 async function exportAlbum() {
-  const data = { app: 'yilbasi-meydani', v: 1, photos: state.photos, gifts: state.gifts, man: state.man, scarf: scarf.toDataURL('image/png') };
+  const data = { app: 'yilbasi-meydani', v: 1, photos: state.photos, gifts: [], man: state.man, scarf: scarf.toDataURL('image/png') };
   if (await saveFile('aile-albumu.json', new Blob([JSON.stringify(data)], { type: 'application/json' }))) toast('Albüm hazır');
   else toast('Albüm burada kaydedilemedi. Uygulamayı kendi bağlantısından Safari ile aç.');
 }
@@ -1617,7 +1918,8 @@ canvas.onpointerup = e => {
     return;
   }
   if (hit.type === 'card') { const p = state.photos.find(q => hit.id.startsWith(q.id + '|')); if (p) photoSheet(p.id); }
-  else if (hit.type === 'gift') openGift(hit.id);
+  else if (hit.type === 'gift') { if (!state.guest) openGift(hit.id); }
+  else if (hit.type === 'chest') { Radio.fx('chime'); if (state.view !== 'gifts') show('gifts'); else giftList(); }
   else if (hit.type === 'tree') { if (state.view !== 'tree') { Radio.fx('chime'); show('tree'); } else world.burst(V.add(hit.ray.o, V.mul(hit.ray.d, hit.t-0.2)), [1,0.85,0.5], 14, 0.9, 1, 0.8); }
   else if (hit.type === 'snowman') {
     if (state.view !== 'snowman') { Radio.fx('chime'); show('snowman'); }
@@ -1645,7 +1947,16 @@ let lastT = performance.now();
   requestAnimationFrame(frame);
 })(lastT);
 $('loading').classList.add('done');
-window.__app = { world, state, show, Radio };
+window.__app = { world, state, show, Radio, collect };
+if (state.guest) {
+  const name = el('input', { maxLength: 24, value: state.me, placeholder: 'Örn. Beyza' });
+  openSheet('Aile meydanına hoş geldin', el('p', { className: 'note', style: 'margin-bottom:12px' }, 'Eklediğin fotoğraf ve mektuplar, sana bu bağlantıyı gönderen kişinin telefonuna gider. Diğerleri göremez.'), field('Adın', name),
+    btn('Başla', () => { state.me = name.value.trim(); Store.set('me', state.me); closeSheet(); Radio.fx('chime'); }, 'btn primary grow'));
+  flush();
+}
+collect(); setInterval(() => { collect(); flush(); }, 20000);
+document.addEventListener('visibilitychange', () => { collect(); flush(); });
+addEventListener('hashchange', () => location.reload());
 })();
 </script>
 </body>
